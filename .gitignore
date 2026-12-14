@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# Data and model artefacts (generated locally)
+data/*.csv
+data/*.json
+models/*
+!models/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
