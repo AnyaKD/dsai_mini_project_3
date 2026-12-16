@@ -13,7 +13,7 @@ python -m src.collect_data --pages 100 --output data/gis_questions.csv
 Each API page contains up to 100 questions. Therefore, 100 pages requests up to 10,000 questions. The collector:
 - retrieves the newest GIS questions first;
 - keeps the question title, raw HTML body, original tags and selected metadata;
-- removes duplicate question IDs;
+- removes duplicate question IDs;\n- splits requests into date windows so no individual API query exceeds Stack Exchange's 25-page pagination limit;
 - respects API backoff instructions and retries temporary request failures;
 - stops early if the API reports that no more pages are available.
 
