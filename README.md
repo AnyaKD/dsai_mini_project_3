@@ -93,8 +93,9 @@ Do not commit API keys, personal tokens, raw credentials or large data dumps. Th
 
 The intended dashboard is Streamlit. Once the model artifacts and dependencies are stable, deploy this repository through [Streamlit Community Cloud](https://streamlit.io/cloud). Add any optional LLM credentials as deployment secrets; never place secrets in source code.
 
-## Academic deliverables
+## Mini Project 3 deliverables
 
+- This git hub repo
 - Reproducible, documented Jupyter notebook
 - Dataset exploration and preprocessing decisions
 - At least three tuned ML models and a fair comparison
@@ -104,4 +105,4 @@ The intended dashboard is Streamlit. Once the model artifacts and dependencies a
 
 ## Licence
 
-A licence has not yet been selected. Add one if you decide how the code and any derived dataset may be reused.
+Currently, no licensing required. Github repo will be shared directly with Tutor.
