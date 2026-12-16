@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       pages:
-        description: "Number of API pages (100 questions per page; 100 pages = up to 10,000)"
+        description: "Total 100-question pages (collector splits requests into 25-page date windows; 100 = up to 10,000)"
         required: true
         default: "100"
 
