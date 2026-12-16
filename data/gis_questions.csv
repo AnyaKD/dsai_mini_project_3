@@ -1,0 +1,1625 @@
+question_id,title,body,tags,creation_date,score,view_count,answer_count
+502850,PyQGIS - How automatically import a db file that has styles into QGIS from a network drive,"<p>I know how to manually import a db file via the Style manager (green plus sign) in QGIS, but preferably I would like to write a python script that automatically imports the db file with the styles from the network drive, so the styles are automatically available to our users. Does anyone know how I can do that?</p>
+",pyqgis|style|style-manager,1797264905,0,41,0
+502847,Using virtual layer for TIN-interpolation,"<p>I'm trying to use TIN-interpolation starting from a set of lines with the interpolation attribute stored in a field.  Because the TIN-interpolation algorithm only uses vertexes when a line layer is the input, I need a finer resolution to use as my input file.</p>
+<p>I can create points along a line, and then use the resulting points as TIN input, but this adds a couple steps when I'm trying to iterate, so I am trying to use a virtual layer as the point file.
+Unfortunately, when I try and run the TIN-interpolation I get the error:</p>
+<blockquote>
+<p>Could not load source layer for input
+?query=select0D0A%20line_interpolate_equidistant_points(geometry,%2010)%20as%20geometry,*0D0Afrom%20Grading_Upper_Left.
+Execution failed after 0.03 seconds</p>
+</blockquote>
+<p>Is there a way to make the virtual layer work as input for TIN-interpolation?</p>
+<p>My input line layer is called <code>Grading_Upper_Left</code>
+My virtual layer <code>v_Points</code> is created using the Virtual layer editor</p>
+<pre><code>select
+ line_interpolate_equidistant_points(geometry, 10) as geometry,*
+from Grading_Upper_Left
+</code></pre>
+<p>Which appears to work correctly and generates points along the line every 10 feet</p>
+<p><a href=""https://i.sstatic.net/Fqi5A5Vo.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Fqi5A5Vo.png"" alt=""Virtual Points on feature lines"" /></a></p>
+<p>Points are associated with attributes, but appear to be multipoints, which is maybe my problem, but I can't figure out how to convert the multiparts to singles within the virtual layer.</p>
+",qgis|virtual-layer|tin,1796951651,1,83,1
+501845,Routing web application that displays maps,"<p>I am building a routing web application that displays maps using OpenFreeMap (with OpenMapTiles / OpenStreetMap data). My goal is to achieve high accuracy when searching for and pinpointing Swedish addresses (including street numbers, postal codes, and newly built areas).</p>
+<p>My current setup:</p>
+<p>• Map rendering: OpenFreeMap (MapLibre GL JS</p>
+<p>• Geocoding / Search service:  Nominatim, Photon</p>
+<p>The problem:</p>
+<p>I am experiencing poor accuracy or missing results for certain Swedish addresses</p>
+<p>My questions:</p>
+<ol>
+<li><p>Which OSM-based geocoder (e.g., Nominatim, Photon, Pelias) generally yields the best accuracy for Swedish street addresses?</p>
+</li>
+<li><p>Are there specific query parameters, country filters (countrycodes=se), or address formatting practices I should apply to improve hit rates in Sweden?</p>
+</li>
+<li><p>Is it common practice to combine OSM map tiles with an external/official Swedish address dataset (like Lantmäteriet) for the geocoding part, and if so, what is the easiest way to integrate that?</p>
+</li>
+</ol>
+<p>Can you provide any advice, API tips, or configuration examples?</p>
+",google-maps|maps,1796845539,0,77,1
+501844,SAGA GIS Upslope Area,"<p>I am trying to calculate an upslope area in SAGA GIS, using a no-sink map (a &quot;sanded&quot; DSM) for a specific geographic coordinate. However, for some reason, the resulting watershed area differs from the value obtained from the Flow Accumulation raster at the same coordinate. However, if I try in other points, the results (the area automatically calculated and the value checked with the raster) match.</p>
+<p>What could I be doing wrong?</p>
+<p>SAGA GIS settings for the Upslope Area calculation:</p>
+<p>Same grid system and DEM as those used to generate the Flow Accumulation raster.</p>
+<p>Method: Deterministic 8 (D8).<a href=""https://i.sstatic.net/iRfy2Oj8.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/iRfy2Oj8.png"" alt=""upslope area settings"" /></a></p>
+",saga|flow-accumulation|water,1796835228,0,62,1
+501842,Setting DKTM3 coordinate system correctly from floating CAD drawing in QGIS,"<p>When I change coordinate system of a drawing (EPSG 25832/ UTM zone 32N to DKTM3 in my case) the DXF elements float and stretch. And when I've moved the drawing in AutoCAD to 'correct' coordinates and then importing in QGIS, they warp/ move away).</p>
+<p>How do I set the drawing correctly if it doesn't have any coordinates in CAD/ doesn't express correctly in QGIS?</p>
+",qgis|coordinate-system|import|autocad|drawing,1796821079,1,62,0
+501841,Showing the number of streets per settlement based on the speed value with QGIS Virtual layer,"<p>I am trying to set up a virtual layer to show the number of streets per settlement based on the speed value contained in a Highway centreline dataset.</p>
+<p>The following syntax works for a single value and generates the table:</p>
+<pre class=""lang-sql prettyprint-override""><code>SELECT
+    settlement,
+    COUNT (speed_limit = 20) AS speed_limit_20_present
+FROM highway_reg_within_village_confines
+GROUP BY settlement;
+</code></pre>
+<p>What I am struggling with is how to add additional counts into the query, 1 count for each of the speed values present in the source table i.e. 20 mph, 30 mph etc. For instance:</p>
+<pre class=""lang-sql prettyprint-override""><code>COUNT (speed_limit = 20) AS speed_limit_20_present
+COUNT (speed_limit = 30) AS speed_limit_30_present
+</code></pre>
+<p>This returns an error message, as have other similar attempts.</p>
+",qgis|sql|vrtual-layer,1796817648,6,177,1
+501836,"Error: toDrive &quot;folder&quot; parameter must be a string, but is of type object","<p>I am trying to export a table from Google Earth Engine to Google Drive using <code>Export.Table.toDrive</code>, and for the folder argument I am trying to select the variable folderName, which I explicitly cast as a string. Despite this, when running the code, Google Earth Engine returns the error message &quot;Error: toDrive &quot;folder&quot; parameter must be a string, but is of type object&quot;.</p>
+<p>Trying to explicitly cast folderName as a string (e.g. <code>ee.String(lowercaseGlacierName)</code>), and trying to cast the folder argument explicitly as a string, also does not work.</p>
+<pre><code>var lowercaseGlacierName = ee.String(&quot;kennicott&quot;);
+var folderName = lowercaseGlacierName;
+
+...
+
+Export.table.toDrive({
+  collection: transects,
+  description: ee.String('S1'+polarisation+'_'+passAbbreviation+'_'+lowercaseGlacierName+'_backscatter_transects_'+ee.String(transectSegmentSize)+'m'),
+  folder: folderName,
+  fileFormat: 'CSV'
+});
+</code></pre>
+<p><a href=""https://code.earthengine.google.com/3146a5119f4695a06f799a10e2576173"" rel=""nofollow noreferrer"">Full code here</a>.</p>
+",google-earth-engine|google-earth-engine-javascript-api,1796760794,0,51,1
+501833,Calculating percentage using multiple fields in the QGIS Field calculator,"<p><a href=""https://i.sstatic.net/ldWuEf9F.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/ldWuEf9F.png"" alt=""enter image description here"" /></a></p>
+<p>I am using QGIS 3.22.16. I would like to add some ranking scores in a new field. In excel the calculation is <code>(Field1 * 0 + Field2 * 25 + Field3 * 50 + Field4 * 75 + Field5 * 100)</code>. I tried the same expression in the field calculator and got different numbers.</p>
+",qgis|field-calculator|attribute-table|qgis-expression|decimal-points,1796744711,0,91,0
+501831,Joining polygon layer with updated CSV in QGIS,"<p>I have one polygon layer, with more then 10.000 polygons. This is the basic dataset for the project.</p>
+<p>Other participants of our project sent me updates of these objects; these are made in Excel.</p>
+<p>The names of the columns of the polygon layer, are the same of the columns in Excel.</p>
+<p>I convert the Excel file to a CSV and import it into QGIS. With only the changes they send me. Export it to a SHP and this will be a point layer.</p>
+<p>With Join these two layer I lose some information for these who don't have an update.</p>
+<p>How can I make a monthly update of the changes from an SHP point layer to the polygon layer?</p>
+<p>The monthly updates are not for the complete basic dataset, as people work on a certain area, so a kind of selective join, based on their ID.</p>
+<p>I Join on the field ID, the CSV and the SHP have both this field and when the numbers are the same, the information from the CSV will be joined.</p>
+<p>But if the SHP file has not the number as in the CSV there is no join no add and it is lost.</p>
+",qgis|attribute-joins|overlapping-features|excel,1796730034,3,104,1
+501829,Earth Engine quota/Contributor Tier for researchers in sanctioned countries (Iran),"<p>I am a researcher in remote sensing (mangrove monitoring and marine oil-spill detection using Sentinel-1/2). I am using Earth Engine under the Community Tier for non-commercial research and my quota is running out.</p>
+<p>I cannot upgrade to the Contributor Tier because Iran is not available in the Google Cloud Billing country list, so I cannot create a billing account. I have already opened an issue in the Earth Engine Issue Tracker.</p>
+<p>Has anyone in a similar situation (sanctioned country or region without Cloud Billing support) found an officially supported solution? For example:</p>
+<p>Is sharing a project with a collaborator abroad (adding my Google account in IAM) an accepted approach?
+Are there other official options for academic researchers?
+Any tips to reduce EECU usage for large time-series workflows?</p>
+",google-earth-engine,1796724724,2,41,0
+501828,Is it planned to translate QGIS 4 welcome page?,"<p>Is it planned to translate the QGIS 4 welcome page?</p>
+<p>This will be very much welcomed by our users, having a welcome message in their home language.</p>
+<p><a href=""https://i.sstatic.net/mL9hPPiD.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/mL9hPPiD.png"" alt=""QGIS home page"" /></a></p>
+",qgis-4,1796716713,0,41,0
+501815,QGIS PDF zoom in,"<p>I am a beginner, and I work in agriculture. Could you please tell me where I can find user instructions/manuals? Also, can this program create files and maps in PDF format? And will the map quality be good if the step (grid/interval) on the map is 100 meters?&quot;</p>
+",pdf,1796391848,-2,77,1
+501810,Filtering duplicate features in QGIS by expression,"<p>I have a dataset of street addresses that include features on every building, but I only need a single feature per address.</p>
+<p>Sadly the dataset includes no fields for residential buildings, so every duplicate is virtually identical.</p>
+<p><a href=""https://i.sstatic.net/65alLVhB.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/65alLVhB.png"" alt="""" /></a></p>
+<p>There are many guides on how to <strong>select and delete duplicates</strong>, but I don't want to delete features, instead I'd like to have an expression that makes <strong>duplicates invisible</strong> with layer styling.</p>
+<p>The dataset is updated regularly, so I'd like to have an expression that works on all subsequent files with minimal processing, not to do the select-and-delete operation every time.</p>
+",qgis|qgis-expression|duplication,1796313514,3,154,2
+501804,QGIS Atlas combine similar pagenames,"<p>I made an atlas and some pagenames are the same (see picture below with 3 times '2026_MOV_204').</p>
+<p>I want to show them as 1 atlas object, but don't know how to do it.</p>
+<p>I can not merge the polygons because some data is different in each polygon.</p>
+<p><a href=""https://i.sstatic.net/WiC8LoQw.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/WiC8LoQw.png"" alt=""enter image description here"" /></a></p>
+<p>Is there an expression I can use in the atlas filter to merge or combine these doubles to 1 line?</p>
+",qgis|merge|atlas|combine,1796135612,0,106,2
+501803,QGIS Elevation Profile generates artifacts when PDF printed,"<p><a href=""https://i.sstatic.net/5CKZEoHO.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/5CKZEoHO.png"" alt=""enter image description here"" /></a></p>
+<p>I keep getting little rectangular artifacts in my PDFs in the upper left of my QGIS Elevation Profile charts.  Has anyone else found this and/or have the cure?<br />
+(I have also noticed the that boundary of these items is not printing to PDF either if that means anything.)</p>
+",qgis|elevation|profile,1796062287,2,95,0
+501800,Error message when changing UI color scheme using QGIS 3.44.15,"<p>So I just installed QGIS 3.44.15 and I try to change the UI color scheme to dark mode like in previous versions and when I do I get the error message displayed in the screen shot. Then when I restart QGIS the desired color scheme changes do not happen. I am guessing other people have had this issue too?</p>
+<p><a href=""https://i.sstatic.net/ZL9AMuJm.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/ZL9AMuJm.png"" alt=""enter image description here"" /></a></p>
+",qgis|user-interface,1795931221,0,91,1
+501796,"For a stretch of contiguous road lines, create groups of lines using a aggregated number constraint","<p><em>ArcGIS Pro 3.4.3; Oracle 19c 11.3 EGDB (or FGDB/mobile GDB):</em></p>
+<p>I have a line Feature Class of roads (yellow &amp; orange lines); the lines are split at each intersection. There is a cost field (populated via length in metres x $1,000 unit rate).</p>
+<p>For each stretch of contiguous road lines, such as multiple lines for Main St, I want to create groups of contiguous roads that add up to a maximum of $500,000. No minimum amount.</p>
+<p><a href=""https://i.sstatic.net/pmSZcOfg.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/pmSZcOfg.png"" alt=""enter image description here"" /></a></p>
+<p>I want to start the algorithm at the beginning of a road to get as many groups as possible. That's more important than getting as close to the budget cap as possible, since &quot;getting as close to the budget cap as possible&quot; would result in fewer groups and orphaned lines.</p>
+<p>I'm flexible on the output format: A standalone table, a new Feature Class, or editing the original Feature Class in a &quot;GROUP ID&quot; column.</p>
+<p>The Feature Class has helper fields like ROAD_ID, ROAD_NAME and SEQUENCE_NUMBER.</p>
+<p><strong>Question:</strong></p>
+<p>Using a GP tool, how can I group contiguous roads, constrained by an aggregated/total number column?</p>
+<p>Use case: Generating road construction projects up to $500,000 from a list of candidates. The lines need to be contiguous to avoid construction equipment mobilization costs.</p>
+",arcgis-pro|line|geoprocessing|spatial-analysis|network-analysis,1795799859,0,88,1
+501791,How does the distribution of ground control points affect the positional accuracy of UAV photogrammetry?,"<p>When conducting a topographic survey using UAV photogrammetry, how does the number and spatial distribution of Ground Control Points (GCPs) affect the horizontal and vertical accuracy of the resulting digital elevation model (DEM)?</p>
+<p>In particular, is distributing GCPs across the survey boundary and at different elevations more effective than concentrating them in one area?</p>
+",georeferencing|accuracy|unmanned-aerial-vehicle|photogrammetry|drone2map,1795778578,0,111,1
+501780,What is the difference between a shapefile and a GeoJSON file for a beginner?,"<p>I am new to geographic information systems and I keep seeing two file formats mentioned: shapefiles and GeoJSON files. What is the difference between them in simple terms? When would I choose one over the other for a small mapping project, and are there any practical limits or advantages I should know about as a beginner?</p>
+",shapefile|geojson|file-formats|data-management,1795666249,3,304,5
+501778,CRSError: Invalid projection: EPSG:3857: (Internal Proj Error: proj_create: no database context specified),"<p>I'm on Windows 11 in VS Code. I have a cell that is throwing a CRSError that is seemingly stemming from the pyproj package. Using an Anaconda PowerShell Prompt in a new environment I installed the following that comes straight from <a href=""https://geopandas.org/en/stable/getting_started/install.html#creating-a-new-environment"" rel=""nofollow noreferrer"">Geopandas</a>:</p>
+<pre><code>conda create -n geo_env
+conda activate geo_env
+conda config --env --add channels conda-forge
+conda config --env --set channel_priority strict
+conda install python=3 geopandas
+</code></pre>
+<p>You can see from the CRSError that I'm working with a .gdb address point feature. The point feature was originally a openstreetmap download in shapefile format. I exported it to the current .gdb in Pro. The table is a little different in this dataset. For example, there are no latitude or longitude fields. Maybe that has something to do with it.</p>
+<p><a href=""https://i.sstatic.net/TU7OwPJj.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/TU7OwPJj.png"" alt=""osmtable"" /></a></p>
+<pre><code>CRSError                                  Traceback (most recent call last)
+Cell In[1], line 11
+      7 import geopandas as gpd
+      8 # import pyproj
+      9 # pyproj.datadir.set_data_dir('c:\\ProgramData\\anaconda3\\envs\\gis\\Library\\share\\proj') ## set the pyproj data directory Application code.....
+     10 
+---&gt; 11 addr_gdb = gpd.read_file(filename=r'pathto\GISData.gdb', layer=&quot;AddressPoint_Kendall&quot;, driver=&quot;FileGDB&quot;)
+     12 
+     13 # put into pandas df
+     14 df = pd.DataFrame(addr_gdb)
+
+File c:\ProgramData\anaconda3\envs\geo_env\lib\python\site-packages\geopandas\io\file.py:322, in _read_file(filename, bbox, mask, columns, rows, engine, **kwargs)
+    319             filename = response.read()
+    321 if engine == &quot;pyogrio&quot;:
+--&gt; 322     return _read_file_pyogrio(
+    323         filename, bbox=bbox, mask=mask, columns=columns, rows=rows, **kwargs
+    324     )
+    326 elif engine == &quot;fiona&quot;:
+    327     if pd.api.types.is_file_like(filename):
+
+File c:\ProgramData\anaconda3\envs\geo_env\lib\python\site-packages\geopandas\io\file.py:582, in _read_file_pyogrio(path_or_bytes, bbox, mask, rows, **kwargs)
+    573     warnings.warn(
+    574         &quot;The 'include_fields' and 'ignore_fields' keywords are deprecated, and &quot;
+    575         &quot;will be removed in a future release. You can use the 'columns' keyword &quot;
+...
+
+File pyproj/_crs.pyx:2364, in pyproj._crs._CRS.__init__()
+-&gt; 2364 'Could not get source, probably due dynamically evaluated source code.'
+
+CRSError: Invalid projection: EPSG:3857: (Internal Proj Error: proj_create: no database context specified)
+</code></pre>
+",python|geopandas|pyproj|anaconda,1795628854,0,53,0
+501777,Editing Survey123 data requires domain dropdowns that don&#39;t exist due to using external CVS for select choice questions in S123,"<p>I have a S123 application (built through S123 Connect) that will be used for collecting data in the field. Once data is submitted, staff will need to be able to edit the data through its hosted feature layer that will be built into an Experience Builder. The issue is I have select_one questions that are pulled from a CVS file and when trying to edit those fields in the EB there is no dropdown of choices because no domains were created by using the external CVS. Using the choice lists for the select_one questions doesn't really work either because that sometimes reverts to using the choice name and not its choice alias (and since non-gis people will be editing this data, it needs to be user-friendly), so then I need to null that field out and add a new one that uses the jr:choice function to force the field alias, but that again leads to no dropdowns when editing the data on the backend. Does anyone have any solutions to this kind of problem?</p>
+<hr />
+",editing|arcgis-survey123|arcgis-experience-builder|hosted-feature-layer|arcgis-survey123-connect,1795624240,0,51,1
+501763,Finding if FeatureClass exists using ArcGIS Pro SDK,"<p>Now I try to create a feature class, overwriting any existing one with the same name. My current code:</p>
+<pre><code>try
+{
+    sb.Delete(outDesc);
+    sb.Build();
+}
+catch { }
+
+sb.Create(outDesc);
+if (!sb.Build())
+    throw new Exception(&quot;Creating output feature class failed: &quot; + string.Join(&quot;; &quot;, sb.ErrorMessages));
+</code></pre>
+<p>Is the <code>try...catch</code> part really the best way to make sure a FeatureClass exists in my datastore? If it's the best practice under certain conditions only, when and what are the alternatives?</p>
+<p>Note that I'm more interested in the general best practice than in my current example. If someone points me to a way to overwrite a layer without making sure if it existed or not, I'd be glad, but I wouldn't accept such an answer unless the more general point is adressed as well.</p>
+",arcgis-pro|c#|arcgis-pro-sdk,1795421544,0,52,0
+501761,I saved a project on my PC and now the layers I created are not visible,"<p>I saved a project, but now when I open it, the layers I had added are not visible. How can I fix this? The affected layers are showing an error triangle. <a href=""https://i.sstatic.net/zOw1k2h5.png"" rel=""noreferrer""><img src=""https://i.sstatic.net/zOw1k2h5.png"" alt=""enter image description here"" /></a></p>
+<p>Google translate from <a href=""https://gis.stackexchange.com/revisions/501761/1"">original spanish</a>.</p>
+",qgis,1795378807,5,338,2
+501758,Creating multiband raster,"<p>I'm trying to do a heatmap of the actions for a project. The actions are divided in 3 objectives, I've made 3 heatmap out of them.</p>
+<p><a href=""https://i.sstatic.net/gpj8y6Iz.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/gpj8y6Iz.png"" alt=""400 are the meters of the influence, 1,2 and 3 are for the objectives of reference"" /></a></p>
+<p>I want to build a heatmap out of these 3, to see where they overlap, I'm doing &quot;build virtual raster&quot;,</p>
+<p><a href=""https://i.sstatic.net/LjGXbmdr.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/LjGXbmdr.png"" alt=""selecting the 3 rasters and making it creates 3 different bands"" /></a></p>
+<p>but it does cut some out of the rasters</p>
+<p><a href=""https://i.sstatic.net/6r5qWKBM.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/6r5qWKBM.png"" alt=""it cuts some out of them"" /></a></p>
+<p>and if I open the properties, it shows different values for the bands, and band 3 doesn't has values</p>
+<p><a href=""https://i.sstatic.net/nRMW0kPN.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/nRMW0kPN.png"" alt=""absence of values"" /></a></p>
+<p>What am I doing wrong? Is there a better way of representing this idea?</p>
+",qgis|raster|multi-band,1795296990,1,129,1
+501757,Conversion of OSM data format into Navteq old format for 2006 Models BMW navigation system: how to start?,"<p>Although I checked the info on Navtech Data Format Extraction Guide, I struggle with a BMWs system based on 2005-2008 software released by NAVTEQ, where BMW stopped to supply the map data already to customers. Is there is already a converter available to convert OSM into the NAVTEQ format? I am an OSM beginner.</p>
+",openstreetmap|navigation,1795277384,0,81,0
+501756,Creating lines then polygons,"<p><a href=""https://i.sstatic.net/iVkQ7k8j.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/iVkQ7k8j.png"" alt=""enter image description here"" /></a></p>
+<p>I have made a lines after I made polygons to lines but I got wrong polygon. What is the problem?</p>
+<p>I made the lines with split lines feature and delete plus lines.
+<a href=""https://i.sstatic.net/mzaIjUDs.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/mzaIjUDs.png"" alt=""enter image description here"" /></a></p>
+",qgis|line|poligons|3.34,1795277306,0,145,1
+501754,Google Earth leaving hole in KML polygon fill,"<p>My software exports KML files. I uploaded two basic samples containing two polygons:</p>
+<p><a href=""https://auriga.top/tmp/bug_kml_hollow.kml"" rel=""nofollow noreferrer"">https://auriga.top/tmp/bug_kml_hollow.kml</a></p>
+<p><a href=""https://auriga.top/tmp/bug_kml_filled.kml"" rel=""nofollow noreferrer"">https://auriga.top/tmp/bug_kml_filled.kml</a></p>
+<p>They're both the same KML, only the fill attribute is toggled. The filled version shows a hole in the first polygon fill. Why? I don't find lines crossing in those polygons. Do polygons need to be convex?</p>
+",polygon|kml|fill,1795232696,0,140,3
+501751,Bulk exporting result rasters from HECRAS 2025,"<p>Similar to <a href=""https://gis.stackexchange.com/questions/270910/how-to-batch-export-hec-ras-results-layers"">How to Batch Export HEC-RAS Results Layers</a>, I am trying to export result rasters from a HEC-RAS model, but I am using the newer 2025 edition, which has completely new format. The answer to that question lays out a solution that generates a template that you then to automate a tweak using python R to have HEC-RAS export the rasters. It looks like all the files referenced are now in some non-text format (.h5) so I can't find the results section or anything identifiable as export parameters</p>
+<p>Is there a way to automate raster export in HEC-RAS 2025 so I can use the results in QGIS?</p>
+<p>I have a working model with results and can export results one at a time (select time for given flow, select parameter (e.g. &quot;Depth&quot;) click export raster, change resolution, type file name, click export).  But it's a ton of error-prone clicking that I'd like to automate.<br />
+Does anyone know if this is possible?</p>
+",export|batch|hec-ras,1795120417,0,62,0
+501750,"Union processing of polygons, but create a feature for each unique multi-feature overlap","<p>Objective: I have a polygon shapefile which contains quarter mile walking areas (isochrones) around bus stops. I want to create a new shapefile which has features shaped based on the overlap between those shapes, so i can point out &quot;from this location, you can access bus stops 1, 2, 3, 4, 5, 6...&quot;). It looks like the most overlap I have in one location is 185 isochrones.</p>
+<p>What I've tried: I have tried Union in QGIS, but this creates a new shapefile only for overlaps between two isochrones, so I end up with one polygon for the overlap of stop 1 and 2, one for the overlap of stops 1 and 3, and so on, but none for the overlap between stops 1, 2, AND 3.</p>
+<p>Research: I've looked through all the vector related tools in the processing toolbox in QGIS, googled, and looked on stack. I looked at how Union works in ArcMap, but it appears to do the same thing.</p>
+<p>source shapefile depicted below:
+<a href=""https://i.sstatic.net/pzF9zQfg.png"" rel=""noreferrer""><img src=""https://i.sstatic.net/pzF9zQfg.png"" alt=""overlapping polygons in source file"" /></a></p>
+<p>What I want to happen is a polygon for each unique overlap such that the final shapefile has NO overlaps and each unique combination of overlaps is represented. I made a basic demonstration of the idea in paint below. 3 overlapping polygons generate 7 non-overlapping polygons, which should also have a field which lists every polygon in the source layer that overlaps inside the resultant layer:
+<a href=""https://i.sstatic.net/4m6NbKLj.png"" rel=""noreferrer""><img src=""https://i.sstatic.net/4m6NbKLj.png"" alt=""each unique overlap has its own polygon"" /></a></p>
+",polygon|union|transit,1795108139,5,200,3
+501749,Shift all points in a georeference over a small distance in one move,"<p>After a georeference of rather old maps, I get the position that slightly differs from the best mapping. If I could shift the reference over a small space while verifying its new position visually with the points changing on the reference map, I will find a better mapping.</p>
+<p>In my images the yellow map is a recent surveyors map, the pinkish is the same map with the referenced overlayed. Visually it is obvious that a better overlay is possible. The problem is that in 200 years the average change of position is the outcome of the Helmert move. But about half of the lines has remained in place over time, while the others moved a bit more.</p>
+<p>In my example, moving the referenced map a little down and left, the result is better.</p>
+<p>A suggestion to recalculate the coordinates in the points file by opening it as a spreadsheet in not doable, as I cannot imagine how to get recalculation factors.</p>
+<p>I now started moving points one by one, but I'm not satisfied, as each move changes all others too, so you go around in circles.</p>
+<p><a href=""https://i.sstatic.net/fzf2kEp6.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/fzf2kEp6.jpg"" alt=""modern surveyors borders"" /></a></p>
+<p><a href=""https://i.sstatic.net/QsF7xcEn.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/QsF7xcEn.jpg"" alt=""1852 situation with the modern map on the background"" /></a></p>
+<p><a href=""https://i.sstatic.net/egKjGUvI.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/egKjGUvI.jpg"" alt=""Reference process"" /></a></p>
+",qgis|georeferencing|grouping|move,1795084404,1,104,0
+501745,Adding vector items from ArcGIS REST FeatureServer on QGIS 4.2,"<p>I am running QGIS v4.0.3, v4.2.0 and v4.2.3 on different Windows 11 machines.</p>
+<p>Up until QGIS v4.0.x one could add a layer from an ArcGIS REST server and choose raster or vector format from two distinct lines on the list (see image below). QGIS v4.2.x combines the options on one line. The hybrid icon suggests both formats are somehow available but adding such layer will leave you with no choice but raster.</p>
+<p><a href=""https://i.sstatic.net/IYwc9Q7W.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/IYwc9Q7W.png"" alt=""enter image description here"" /></a></p>
+<p>Result in QGIS v4.2.x:</p>
+<p><a href=""https://i.sstatic.net/AJcRYWs8.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/AJcRYWs8.png"" alt=""enter image description here"" /></a></p>
+<p>Here is what <a href=""https://www.qgis.org/project/visual-changelogs/visualchangelog42/#browser"" rel=""nofollow noreferrer"">QGIS v4.2 changelog</a> says:</p>
+<blockquote>
+<ul>
+<li>The duplicate items for the same service exposed as both mapserver
+&gt; (raster) and featureserver (vector) are now hidden. Instead, only show
+&gt; the feature server item, and move the ability to load as a raster to
+&gt; the right-click context menu on the item. This mimics how ArcPro
+&gt; exposes these services, with the exception that it ONLY allows loading
+&gt; them as vectors. There’s no capability to load as a raster when the
+&gt; service exposes the query capability.
+&gt;
+&gt; - We no longer show the “All layers” pseudo layer for mapserver items.
+&gt; Instead, this functionality was moved to the right-click context menu
+&gt; for the map service item. This avoids cluttering up the service
+&gt; contents in the browser with rarely used items that don’t correspond
+&gt; to the actual contents of the service.</li>
+</ul>
+</blockquote>
+<p>The above statement “<strong>only show the feature server item, and move the ability to load as a raster to the right-click context menu on the item</strong>” confuses me as :</p>
+<ol>
+<li>it is contrary to the results;</li>
+<li>there is no such context menu on the item (or anywhere else that I
+could find).</li>
+</ol>
+<p>This is the link to my <a href=""https://gis.sigale.ca/arcgis/rest/services/MRC220/"" rel=""nofollow noreferrer"">ArcGIS REST server source</a> and more specifically the <a href=""https://gis.sigale.ca/arcgis/rest/services/MRC220/22005_Municipal/MapServer/0"" rel=""nofollow noreferrer"">service</a> I am looking for with the statement <code>Supported Query Formats: JSON, geoJSON, PBF</code> clearly denoting vector formats (json).</p>
+<p>So, back to my question, how to add <strong>vector</strong> items on QGIS v4.2.x from ArcGIS REST featureserver ?</p>
+",qgis|arcgis-server|import|qgis-4,1794934868,4,169,1
+501744,Why does QGIS report overlaps=True for two valid polygons sharing an identical boundary segment?,"<p>So I'm using 2 layers with polygons (both EPSG: 25832). Polygons of both layers share identical borders, but not identical vertices. Layer A is the ground layer, Layer B is digitize with snapping vertices and segments of Layer A. So it can occur that Layer B has a vertex where Layer A hasn't.</p>
+<p>My problem now is:
+An overlapping analysis selects polygons from Layer A, where there is no overlapping vertice of Layer B. An intersection of both gives back a polygon with the area = 0,00m² (cardesian and ellipsoidal).</p>
+<p>If already tried 2 things:</p>
+<ol>
+<li>snap geometries to layer (i.e. with tolerance 0,1m): Creates a new layer of Layer B, but the &quot;snapped&quot; layer also overlays polygons from Layer A</li>
+<li>Intersection of Layer A and Layer B: Gives back an area of 0,00m² (like above)</li>
+</ol>
+<p>The only solution is a negative buffer (i.e. -0,01m) and analyse overlaps of the buffer with Layer A. This isn't a very handy solution for me, because I can't overlook the effection on all the polygons in Layer B (above 500).</p>
+<p>Is there any explanation or solution for this problem/bug?</p>
+<hr />
+QGIS-Version3.40.7-BratislavaQGIS-Codeversion<a href=""https://github.com/qgis/QGIS/commit/91d544fdd4"" rel=""nofollow noreferrer"">91d544fdd4</a>&nbsp;<b>Bibliotheken</b>Qt-Version5.15.13Python-Version3.12.10GDAL-Version3.10.3PROJ-Version9.6.0EPSG-Registraturdatenbankversionv12.004 (2025-03-02)GEOS-Version3.13.1-CAPI-1.19.2SQLite-Version3.46.1PDAL-Version2.8.3PostgreSQL-Client-VersionunknownSpatiaLite-Version5.1.0QWT-Version6.3.0QScintilla2-Version2.14.1BS-VersionWindows 10 Version 2009&nbsp;<b>Aktive Python-Erweiterungen</b>a00_qpip1.4.2alkisplugin-master2.0.58ArcGeekCalculator4.0.6citydb-tools0.8.14DEMto3D3.6GeoBasis_Loader2.0.0inspireatomclient0.9.0joinmultiplelinesVersion 0.4.1openlayers_plugin2.0.0Qgis2threejs2.9.4qgis_resource_sharing1.2.0QlrBrowser4.0.0QuickOSM2.5.1raster2postgis1.3spatial_filter1.7STL_Generator1.1.0wbt_for_qgis1.0.9db_manager0.1.20grassprovider2.12.99MetaSearch0.3.6processing2.12.99
+",qgis|spatial-predicates,1794929532,1,127,0
+501742,gdal issue (missing or missing permissions),"<p>When running any gdal tools the process fails it says gdaldem missing or permission required. The version I am using is QGIS 3.44.</p>
+",qgis|gdal,1794919573,0,92,1
+501740,Applying fixed raster grid in lasR rasterize,"<p>Is there a way to run lasR using a master grid that covers an entire catalog, so that resulting raster cell centers have a consistent exact spacing across all tiles?</p>
+<p>If I just give a resolution, the origins across tiles differ by tiny fractions of a meter.  I think that then, the only way downstream to generate a raster of the entire catalog is to resample (explicitly or otherwise), which unnecessarily smooths my data.</p>
+<p>Here is the foundation.  The masterRast’s bounding box is within a meter of the catalog's.  I want to set the raster cell centers exactly.</p>
+<pre class=""lang-r prettyprint-override""><code>mEpsg &lt;- 26911
+smClassedCtg &lt;- readLAScatalog(list.files(classedDir, pattern = &quot;\\.laz$&quot;, 
+    full.names = T))
+st_crs(classedCtg) &lt;- mEpsg
+
+masterRast &lt;- rast(ext(mXmin, mXMax, mYmin, mYmax),  resolution = 20, crs = mEpsg)
+</code></pre>
+<p>Here is partial code for the equivalent using lidR.  This works but is slow.</p>
+<pre class=""lang-r prettyprint-override""><code>mLidrFn &lt;- function(chunk, masterRast) {
+    las &lt;- readLAS(chunk)  
+        # each chunk already has been cleaned, classified and indexed.
+    crs(masterRast) &lt;- sf::st_crs(las)$wkt   
+        # Fixes weird tiny mismatches of crs wording
+    mDtm &lt;- rasterize_terrain(las, res = masterRast,  algorithm = tin()) 
+    # [... build some other raster layers]
+    outRast &lt;- c(mDtm, [other layers])
+    return(outRast)
+}
+    
+catalog_apply(smClassedCtg, mLidrFn, masterRast = masterRast)
+</code></pre>
+<p>
+Here is an approximate lasR equivalent, into which I want to insert a requirement to align with the masterRast.   Is that possible?</p>
+<pre class=""lang-r prettyprint-override""><code>read &lt;- reader_las()
+tin &lt;- triangulate(filter = keep_ground())
+dtm &lt;- lasR::rasterize(masterRast, tin, 
+    ofile = paste0(path.expand(dtmDir), &quot;dtm_*.tif&quot;))
+    # I wish I could find a lasR::rasterize overwrite = T option.
+chmPipeline = read + tin + dtm  # + etc.
+exec(chmPipeline, on = smClassedCtg)
+</code></pre>
+",r|rasterization|lidr,1794843856,2,50,0
+501735,Overriding EPSG parameter on the proj command line,"<p>I want to do:</p>
+<pre class=""lang-bash prettyprint-override""><code>$ echo 0 0|proj EPSG:3826
+</code></pre>
+<p>but with different <code>+x_0</code> and <code>+y_0</code>. What's the easiest way on the
+command line?</p>
+",proj|epsg|linux|command-line|offline,1794789016,3,193,2
+501734,Creating a monthly mean NDBI composite from HLSS30 and HLSL30,"<p>I am using the Harmonized Landsat Sentinel-2 (HLS) products in Google Earth Engine to build a monthly mean Normalized Difference Built-up Index (NDBI) composite from both Sentinel-2 and Landsat observations:</p>
+<ul>
+<li><code>NASA/HLS/HLSS30/v002</code> (Sentinel-2), NIR = B8A, SWIR1 = B11</li>
+<li><code>NASA/HLS/HLSL30/v002</code> (Landsat 8/9), NIR = B5, SWIR1 = B6</li>
+</ul>
+<p>My current study area lies within a single MGRS tile, but I have about 780 sites and do not yet know whether any individual site spans more than one tile. NDBI is computed as (SWIR1 − NIR) / (SWIR1 + NIR).</p>
+<p>The workflow is:</p>
+<ol>
+<li>Filter both collections to the ROI and target month.</li>
+<li>Mask each observation with the Fmask band, excluding cirrus, cloud, cloud shadow, cloud adjacency, snow/ice, and high aerosol (bits 0–4 and bits 6–7 = 11), and optionally water (bit 5).</li>
+<li>Compute NDBI per valid observation.</li>
+<li>Merge both collections and take the per-pixel mean and count.</li>
+<li>Mask the mean where the count is below 5, then export the mean and the observation counts.</li>
+</ol>
+<p>The script runs and the image counts are as expected (32 S30 + 32 L30 = 64 images for July 2025).</p>
+<p>How can I make sure the count and the mean are computed from exactly the same set of masked observations, so that the count band reliably reflects valid observations after masking? Is the approach of masking inside the per-image function and then merging and reducing the correct way to do this in Earth Engine, or is there a more robust pattern?</p>
+<pre><code>// ============================================================
+// MONTHLY MEAN NDBI FROM HLS S30 + L30
+// Minimum of 5 valid observations per output pixel
+// ============================================================
+
+// ------------------------------------------------------------
+// 1. USER PARAMETERS
+// ------------------------------------------------------------
+
+var roi = table.geometry();
+
+var year = 2025;
+var month = 7;            // 1 = January, 12 = December
+
+var minObservations = 5;
+
+// Set true if you want to exclude water pixels.
+var excludeWater = false;
+
+var startDate = ee.Date.fromYMD(year, month, 1);
+var endDate = startDate.advance(1, 'month');
+
+
+// ------------------------------------------------------------
+// 2. FUNCTION: QUALITY MASK + NDBI
+// ------------------------------------------------------------
+
+
+function calculateNDBI(image, nirBand, swirBand) {
+
+  var qa = image.select('Fmask');
+
+  // Bits 0-4: cirrus, cloud, cloud adjacency, shadow, snow/ice
+  var clearMask = qa.bitwiseAnd(1 | 2 | 4 | 8 | 16).eq(0);
+
+  // Bits 6-7 = 11: high aerosol
+  clearMask = clearMask.and(qa.bitwiseAnd(192).neq(192));
+
+  if (excludeWater) {
+    clearMask = clearMask.and(qa.bitwiseAnd(32).eq(0));
+  }
+
+  // Exclude zero or negative reflectance (fill and invalid values)
+  var validReflectance = image.select([nirBand]).gt(0)
+    .and(image.select([swirBand]).gt(0));
+
+  var ndbi = image
+    .normalizedDifference([swirBand, nirBand])
+    .rename('NDBI')
+    .updateMask(clearMask.and(validReflectance));
+
+  return ndbi.copyProperties(image, ['system:time_start']);
+}
+
+
+
+// ------------------------------------------------------------
+// 3. LOAD HLS SENTINEL-2 (S30)
+// ------------------------------------------------------------
+
+var s30 = ee.ImageCollection('NASA/HLS/HLSS30/v002')
+  .filterBounds(roi)
+  .filterDate(startDate, endDate);
+
+var s30NDBI = s30.map(function(image) {
+
+  return calculateNDBI(
+    image,
+    'B8A',   // Sentinel-2 narrow NIR
+    'B11'    // Sentinel-2 SWIR1
+  );
+
+});
+
+
+// ------------------------------------------------------------
+// 4. LOAD HLS LANDSAT (L30)
+// ------------------------------------------------------------
+
+var l30 = ee.ImageCollection('NASA/HLS/HLSL30/v002')
+  .filterBounds(roi)
+  .filterDate(startDate, endDate);
+
+var l30NDBI = l30.map(function(image) {
+
+  return calculateNDBI(
+    image,
+    'B5',    // Landsat NIR
+    'B6'     // Landsat SWIR1
+  );
+
+});
+
+
+// ------------------------------------------------------------
+// 5. MERGE BOTH COLLECTIONS
+// ------------------------------------------------------------
+
+var combinedNDBI = s30NDBI.merge(l30NDBI);
+
+
+// ------------------------------------------------------------
+// 6. COUNT VALID OBSERVATIONS PER PIXEL
+// ------------------------------------------------------------
+
+// Number of valid S30 observations.
+var countS30 = s30NDBI
+  .count()
+  .rename('n_S30');
+
+// Number of valid L30 observations.
+var countL30 = l30NDBI
+  .count()
+  .rename('n_L30');
+
+// Total number of valid observations.
+// This is calculated independently for every pixel.
+var observationCount = combinedNDBI
+  .count()
+  .rename('n_obs');
+
+
+// ------------------------------------------------------------
+// 7. CALCULATE MONTHLY MEAN NDBI
+// ------------------------------------------------------------
+
+// Calculate the temporal mean of the NDBI observations.
+var monthlyMean = combinedNDBI
+  .mean()
+  .rename('NDBI');
+
+// Retain only pixels supported by at least 5 observations.
+monthlyMean = monthlyMean.updateMask(
+  observationCount.gte(minObservations)
+);
+
+// ------------------------------------------------------------
+// 9. CREATE OUTPUT IMAGE
+// ------------------------------------------------------------
+
+// The final image contains:
+// Band 1: Monthly mean NDBI (masked where n_obs &lt; 5)
+// Band 2: Total valid observations
+// Band 3: Valid S30 observations
+// Band 4: Valid L30 observations
+
+var output = monthlyMean
+  .addBands(observationCount)
+  .addBands(countS30)
+  .addBands(countL30)
+  .clip(roi);
+
+
+// ------------------------------------------------------------
+// 10. VISUALISATION
+// ------------------------------------------------------------
+
+Map.centerObject(roi, 10);
+
+Map.addLayer(
+  monthlyMean,
+  {
+    min: -0.5,
+    max: 0.5,
+    palette: [
+      '2166ac',
+      '67a9cf',
+      'f7f7f7',
+      'f4a582',
+      'b2182b'
+    ]
+  },
+  'Monthly Mean NDBI'
+);
+
+Map.addLayer(
+  observationCount.clip(roi),
+  {
+    min: 0,
+    max: 20,
+    palette: [
+      'd73027',
+      'fee08b',
+      '1a9850'
+    ]
+  },
+  'Valid Observation Count'
+);
+
+
+// ------------------------------------------------------------
+// 11. DIAGNOSTICS
+// ------------------------------------------------------------
+
+print('Month:', month);
+print('Year:', year);
+
+print('S30 image count:', s30.size());
+print('L30 image count:', l30.size());
+
+print('Combined NDBI image count:', combinedNDBI.size());
+
+print('Monthly NDBI:', monthlyMean);
+
+print('Output image:', output);
+
+
+// ------------------------------------------------------------
+// 12. EXPORT
+// ------------------------------------------------------------
+
+var monthString = month &lt; 10 ? '0' + month : String(month);
+
+var exportName = 'HLS_NDBI_' + year + '_' + monthString + '_min5';
+
+Export.image.toDrive({
+  image: monthlyMean.toFloat(),
+  description: exportName,
+  fileNamePrefix: exportName,
+  region: roi,
+  crs: 'EPSG:2100',
+  scale: 130,
+  maxPixels: 1e13
+});
+</code></pre>
+<p>My <a href=""https://code.earthengine.google.com/?asset=projects/ee-nikos/assets/athens_2100"" rel=""nofollow noreferrer"">roi</a>.</p>
+",google-earth-engine-javascript-api|landsat|sentinel-2,1794759515,0,61,0
+501731,Unusual error never before encountered even in prior unzipping of folder: Lock folder name too long,"<p>I have this unusual error where I have a lock folder name that is too long. It is important that it is a lock folder because the usual solutions to modify the name will not work here, it is read-only.</p>
+<p>What is especially unusual here is that I was previously able to unzip the folder in a previous iteration but encountered some error when working with the shapefile so I had to delete and restart.</p>
+<p>But now I'm getting this and I have no idea what is going on. And nothing on GIS stackexchange addresses lock files while <em>keeping</em> them (most of the answers have to do with how to delete lock files but I'm not sure I want to do that).</p>
+<p>1 interrupted action</p>
+<blockquote>
+<p>An unexpected error is keeping you from copying the file. If you continue to receive this error, you can use the error code to search for help with this problem.</p>
+</blockquote>
+<p>Error 0x80010135: Path too long</p>
+<p>wrl_polbnd_adm0_a_unhcr.shp.SMMAC_142.104.28.18036.sr.lock
+Type: LOCK File
+Date modified: 6-10-13 4:47 PM
+Size: 0 bytes</p>
+<p>(__) Do this for all current items</p>
+<p>Edit: I was trying to delete a geodatabase and re-download it and open the zipfile.</p>
+",arcgis-pro|lock|zip,1794691721,0,60,0
+501728,Finding divergence points for lines in QGIS,"<p>I am on Qgis version 4.0.1</p>
+<h1>1 What I am trying to do:</h1>
+<p>I have a vector layer containing a bunch of very long vectors,
+and I want to have points wherever they intersect, merge or diverge.</p>
+<p>In image 1 I have marked all spots I mean with red arrows.</p>
+<p><a href=""https://i.sstatic.net/DdrCUNb4.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/DdrCUNb4.png"" alt=""cutout of my database with all points of interest marked by red arrow"" /></a></p>
+<h1>2 What I have tried:</h1>
+<h2>2.1 The &quot;Line intersections&quot; tool:</h2>
+<p>The intersection tool under &quot;vector -&gt; analysis tools -&gt; line intersections&quot; only gives back the points where vectors actually inersect, but not where they start running on top of each other. As seen in image 2, the tool only finds spots where vectors run over each other. Those spots have been marked with a yellow point. Aditionally all spots where one vector ends and another sarts touching it get's marked too</p>
+<p><a href=""https://i.sstatic.net/v8U1n8Wo.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/v8U1n8Wo.png"" alt=""the cutout from the vector layer with the points found by the intersection tool marked in yellow"" /></a></p>
+<h2>2.2 Transforming the format</h2>
+<p>The layer is formated as a MultiLineString. Exporting is as a LineString and running the tool from 2.1 lead to the same outcome.</p>
+<h2>2.3 Extracting single vectors to run the tool on:</h2>
+<p>I tried both running intersection on one vector from the database with the entire database and with another single vector extracted from the database.</p>
+<p>Sadly both times it just created a bunch of noise points without marking the ones I need. In image 3 I ran it for two vectors running on top of each other for most of the way and seperating for a bit. Interestingly it caught the northern point where they meet, but not the southern. The point where they meet and it is marked has a blue arrow and the one where they don't has a red one.</p>
+<p><a href=""https://i.sstatic.net/7CzwhxeK.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/7CzwhxeK.png"" alt=""Image of two vectors with all alleged intersection points marked in gray. The one I want and is present has a blue arrow pointing to it and the spot where I would like to have had one has a red arrow."" /></a></p>
+<h1>3 Closing remarks</h1>
+<p>Sadly I wasn't able to find anybody having the same problem. Maybe that is a skill issue on my side.</p>
+<p>Is there some Qgis extension I could use?</p>
+<h1>4 Answering Comments:</h1>
+<h2>@Taras asked:</h2>
+<p>If I'd be able to share my data.</p>
+<p>I don't think I am allowed to share my files, but I am using the geofabrik data for Aachen(Germany) and the surounding area including parts of eastern Belgium and eastern Limburg(The Netherlands).
+Here is the link to the german side of the data:
+<a href=""https://download.geofabrik.de/europe/germany/nordrhein-westfalen/koeln-regbez.html"" rel=""nofollow noreferrer"">https://download.geofabrik.de/europe/germany/nordrhein-westfalen/koeln-regbez.html</a>
+If you open the file it is under multilinestrings and then filterd for &quot;type&quot; = &quot;route&quot; and &quot;other_tags&quot; includes &quot;operator&quot;=&gt;&quot;ASEAG&quot;</p>
+<p>I also chaged the coordinate reference system to UTM 32N</p>
+<h2>@Bera asked:</h2>
+<p>I should run the line <code>next(iface.activeLayer().getSelectedFeatures()).geometry().asWkt()</code>
+Sadly the output is too long to be posted here. So I shortend it massively
+That is the output:</p>
+<pre><code>'MultiLineString ((290091.08869401237461716 5635957.45579760894179344, 290065.35296639055013657 5635953.62903300672769547, 290064.35979442246025428 5635953.47984560206532478, 
+[...]
+294834.35158188873901963 5628141.95252339728176594, 294850.16337893938180059 5628144.5255725858733058))'
+</code></pre>
+",qgis|line|vector|intersection|point-creation,1794579120,5,194,1
+501720,"Changed CRS in QGIS, changed back and now have &#39;tilted&#39; view","<p>Ubuntu with QGIS 3.4.</p>
+<p>I changed the default CRS to EPSG::27700 (UK OS national grid / BNG), QGIS changed to 'tilted' view but didn't change back to 'birds eye view' when I reverted to WGS84. It stayed in 'tilted' view and I can't find how to change back to 'bird's eye view'. I tried removing and reinstalling QGIS but it's still the same. Searching showed that changing CRS can cause 'tilt' but not how to 'untilt'. I have checked that CRS settings are the same as QGIS on Win 11 which has untilted view.</p>
+",qgis|coordinate-system|view,1794489967,1,78,0
+501715,Importing Pandas DataFrame to ArcGIS Pro via ArcPy,"<p>I'm using ArcPy via a notebook within ArcGIS Pro. I have an existing CSV file that I've imported into my notebook environment using Pandas. I'm using Pandasas I need to process (i.e. filtering, removing duplicates etc.) the DataFrame before using it.</p>
+<p>I understand that I will need to convert the pandas DataFrame  into an object that ArcPy will recognize. However, what is the method to do so?</p>
+<p>I'm hoping that once I convert the DataFrame, I will be able to join the table to an existing feature class using <code>arcpy.management.AddJoin</code>. A common field exists between the feature class and the DataFrame.</p>
+",arcpy|csv|import|pandas|data-frame,1794457773,5,206,2
+501707,Features from GDB file all disappear when one is selected in QGIS,"<p>I am working with a File Database (GDB) file containing about 1.6 million point features on QGIS 3.44.  It is from a land-management agency within the U.S. Department of the Interior.</p>
+<p>I start a new project and add a layer containing these points by Layer &gt; Add Layer &gt; Add Vector Layer, then select Directory, set Type to OpenFileGDB, then finally select the directory containing the individual files.</p>
+<p>Then when I zoom to a reasonable scale, say 1:50000, and select a single point all points in the layer disappear.  Changing the scale by a single increment (from 1:50000 to 1:50001, for example) brings everything back.</p>
+<p>This happens both on a Windows-only PC as well as a PC running only Linux (Ubuntu 26.04 LTS).</p>
+<p>I also replicated these disappearing results by dragging the folder containing the individual files onto the map.</p>
+<p>And also, the same thing happens with multipolygon layers - I just have been doing more testing on the point features.</p>
+<p>What is going on?</p>
+<p>My simple and successful workaround is to export the features to geopackage; that works well.</p>
+<p>But would still like to know if someone has any idea of what may be causing this.</p>
+<p>If someone is interested in trying this, search for and go to &quot;BLM Geospatial Business Platform&quot;, then under the &quot;BLM States&quot; pulldown select Wyoming, then Cadastral, then &quot;BLM WY Public Land Survey System Point&quot;, then download the File Database version.  Be aware - the zipped archive is about 61 MB.</p>
+<hr />
+<p>Added on 11 November 2026 at 0837 hrs MST</p>
+<p>I tried your suggestion by the following -</p>
+<p>Created a new User Profile</p>
+<p>Created a new project, set the CRS to EPSG:4269</p>
+<p>Imported the points by the Layer &gt; Add Layer &gt; Add Vector Layer, etc. method</p>
+<p>That changed the project CRS to EPSG:3857, changed it back to EPSG:4269 and saved project.</p>
+<p>Tried selecting points by the four methods (by area or single click, by polygon, by freehand, and by radius).  Found that all four methods (except single click, for obvious reason) worked when more than one point at a time was selected, but when attempting to select a single point all points disappeared.  Confirmed this both in Windows and Linux.</p>
+<p>Am I doing something wrong?</p>
+",qgis|file-geodatabase|features,1794345825,3,213,2
+501706,Defining class Property in QGIS plugin,"<p>Environment:</p>
+<ul>
+<li>OS: Windows 11</li>
+<li>QGIS: version 3.44.13</li>
+<li>Qt: version 5.15.13</li>
+<li>Python: version 3.12.13</li>
+</ul>
+<p>In my QGIS plugin, if I have a <code>QWidget</code>-derived class, and I want that class to have a custom property, all the documentation and search results I can find suggest doing something like the following.</p>
+<pre class=""lang-py prettyprint-override""><code># Some examples suggest importing Property from PySide6.QtCore.
+# But my version of QGIS does not recognize PySide6.
+#from PySide6.QtCore import Property
+
+# Some examples suggest importing Property from qgis.PyQt.QtCore.
+# But that does not work either, although I can import the other stuff from that QtCore module.
+from qgis.PyQt.QtCore import pyqtSignal, pyqtSlot, Property
+
+from qgis.PyQt.QtWidgets import QWidget
+
+class BarnWidget( QWidget ):
+  donkeyChanged = pyqtSignal( int )
+
+  def __init__(self, parent = None ):
+    super().__init__( parent )
+    self.__donkey = 42
+    ...
+
+  def getDonkey( self ):
+    return self.__donkey
+
+  @pyqtSlot( int )
+  def setDonkey( self, value ):
+    self.__donkey = value
+    self.donkeyChanged.emit( value )
+
+  donkey = Property( int, getDonkey, setDonkey, notify = donkeyChanged )
+</code></pre>
+<p>The above causes my plugin to fail to load in QGIS.  The exception is:</p>
+<pre><code>ImportError: cannot import name 'Property' from 'qgis.PyQt.QtCore' (C:\PROGRA~1/QGIS34~1.13/apps/qgis-ltr/./python\qgis\PyQt\QtCore.py) 
+</code></pre>
+<p>Should I be able to use the <code>Property</code> mechanism to define a property in the Qt5 used by my version of QGIS?   Is there another way to define the property?</p>
+<p>Further background:  The reason that I need my widget class to have a well-defined property is so that <code>QWizardPage.registerField()</code> can find that property.  For example:</p>
+<pre class=""lang-py prettyprint-override""><code>class WizardPage1( QWizardPage )
+  def __init__( self, parent = None ):
+    super( WizardPage1, self ).__init__( parent )
+    ...
+
+    self.registerField( 'donkey', self.barn_widget, 'donkey' )
+</code></pre>
+",pyqgis|qgis-plugins|pyqt5,1794344084,1,100,0
+501705,Some projections produce strange results in QGIS,"<p>I applied the SIRGAS 2000 / Brazil Mercator projection (built into QGIS) to several world datasets, and I get this result with the lines. This also happens frequently when I use a custom projection. How do I fix it?</p>
+<p><a href=""https://i.sstatic.net/tCvM1p5y.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/tCvM1p5y.jpg"" alt=""enter image description here"" /></a></p>
+",qgis|coordinate-system,1794342294,3,201,2
+501704,GEE - Inconsistent shardSize behavior between toDrive and toAsset,"<p>I am trying to reduce the resolution of some data in Google Earth Engine, and have gotten the classic 'Reprojection output too large’ errors. As a solution, exporting the data toDrive works with a reduced shardSize. However, the exact same operation fails to export when using  toAsset. Does anyone know why these would behave differently? Is this a bug in toAsset, or an intentional difference? Is there a way to resolve?</p>
+<p>Repro below, which shows minimal setup, an export attempt toDrive that fails, and export toDrive using shardSize that succeeds (demonstrating that shardSize is the fix), and then the same export toAsset (which fails), with the same error as the initial failed toDrive attempt.</p>
+<p>Thanks in advance!</p>
+<h1>Setup:</h1>
+<pre><code>tcc = ee.Image(
+    ee.ImageCollection(&quot;projects/gtac-data-publish/assets/TCC/Product_Version/2025-6&quot;)
+        .filter(ee.Filter.eq('study_area', 'CONUS'))
+        .filter(ee.Filter.calendarRange(2019, 2019, 'year'))
+        .first()
+).select('Science_Percent_Tree_Canopy_Cover')
+
+print(&quot;TCC crs:  &quot;, tcc.projection().crs().getInfo())
+print(&quot;TCC scale:&quot;, tcc.projection().nominalScale().getInfo())
+
+tcc_1km = tcc.reduceResolution(reducer=ee.Reducer.mean(), maxPixels=4096)
+
+colorado = (ee.FeatureCollection(&quot;TIGER/2018/States&quot;)
+    .filter(ee.Filter.eq('STUSPS', 'CO'))
+    .geometry()
+)
+</code></pre>
+<h1>This task fails due to the reprojection error:</h1>
+<pre><code>task = ee.batch.Export.image.toDrive(
+    image=tcc_1km.toFloat(),
+    description='Colorado_TCC_2019_1km-noshard',
+    folder='GEE',
+    fileNamePrefix='Colorado_TCC_2019_1km-noshard',
+    region=colorado,
+    crs='EPSG:5070',
+    scale=1000,
+    maxPixels=1e10,
+    #shardSize=64,
+    fileFormat='GeoTIFF'
+)
+
+task.start()
+print(task.status())
+</code></pre>
+<h1>This task succeeds once shardSize is set:</h1>
+<pre><code>task = ee.batch.Export.image.toDrive(
+    image=tcc_1km.toFloat(),
+    description='Colorado_TCC_2019_1km',
+    folder='GEE',
+    fileNamePrefix='Colorado_TCC_2019_1km',
+    region=colorado,
+    crs='EPSG:5070',
+    scale=1000,
+    maxPixels=1e10,
+    shardSize=64,
+    fileFormat='GeoTIFF'
+)
+
+task.start()
+print(task.status())
+</code></pre>
+<h1>This task fails when trying to use shardSize with toAsset:</h1>
+<pre><code>task = ee.batch.Export.image.toAsset(
+    assetId=f'projects/ee-tymc5571-multi-disturbance/assets/tcc_test',
+    overwrite=True,
+    image=tcc_1km.toFloat(),
+    description=f'tcc_test',
+    region=colorado,
+    crs='EPSG:5070',
+    scale=1000,
+    maxPixels=1e10,
+    shardSize=64
+)
+task.start()
+print(task.status())
+</code></pre>
+",google-earth-engine,1794337324,1,63,1
+501703,Measuring points along line and adding that in the attribute table in ArcGIS Pro,"<p>I have a <strong>point feature class</strong> containing points located along multiple <strong>line features</strong>, with points spaced at intervals of approximately 15–30 metres. I am trying to calculate the distance along each line from its starting point to each associated point and store this information in a new field in the point feature class's attribute table.</p>
+",arcgis-pro|field-calculator|measurements,1794332715,3,145,2
+501699,Developer/Debugging tools write to external file in QGIS,"<p>I've found the Developer/Debugging tools inside of QGIS quite useful, however - I'm trying to debug a render issue which is then causing the application to freeze, and as such, I can't access the toolbar when its frozen.</p>
+<p>Is there an option somewhere to have this written out to an external log file? Or is there a mechanism to allow it to be done?</p>
+<p><a href=""https://i.sstatic.net/tXYH4Ryf.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/tXYH4Ryf.png"" alt=""enter image description here"" /></a></p>
+",qgis-3|rendering|debugging,1794278742,4,158,1
+501697,"QGIS Error: Column type not supported using v.surf.idw, v.surf.rst,","<p>I have rainfall values at raingauge stations which I am trying to interpolate using different methods.</p>
+<p>Rainfall values are stored in a column with numerical (double) type.</p>
+<p>However, running the v.surf algorithms ends up with error : &quot;CRITICAL    ERREUR : Le type de colonne de la colonne  n'est pas numérique&quot;</p>
+<p>Same layer runs fine in another laptop.
+I was running QGIS LTR 3.44.15. Upgrading to QGIS 4.2.3 did not solved the issue.</p>
+<p>Any idea on what could be the cause of this problem ?</p>
+<p>(PS : I read question 323553 ; QGIS native IDW tool does work but I need to run the other methods too.
+<a href=""https://gis.stackexchange.com/questions/323553/qgis-error-column-type-not-supported-using-v-surf-idw/323751#323751"">qgis Error: Column type not supported using v.surf.idw</a>)</p>
+",qgis|grass-gis|interpolation,1794241988,2,86,1
+501691,Share board QGIS,"<p>I have a KML file. I want to partition the table to 4 new ones which are smaller than 5 hectares. I want a 3m separator between the blocks.</p>
+<p>How can I do it in QGIS?</p>
+<p><a href=""https://i.sstatic.net/Jp8ZdPp2.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Jp8ZdPp2.png"" alt=""enter image description here"" /></a></p>
+",qgis|polygon,1793987854,1,80,0
+501687,ArcGIS Pro failing to listFields() of layers within Group Layer,"<p>I have a custom ArcGIS Pro Python Toolbox that on open creates a list of all the Feature and Raster layers, lets you tick some and run a process on them. For this example they are stored on a CDSL layer. <a href=""https://i.sstatic.net/KPwaZBfG.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/KPwaZBfG.png"" alt=""enter image description here"" /></a></p>
+<p>It can run listFields() for root level layers but not sub layers. In the picture above the <em>Linear Structure</em> layer has been dragged out of the Geology 100K Group Layer to the root level, where  tt works (see picture below). The <em>Boundaries 100K</em> sub layer within the Geology 100K Group Layer fails to listFields.</p>
+<p><a href=""https://i.sstatic.net/22NvRFM6.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/22NvRFM6.png"" alt=""enter image description here"" /></a></p>
+<p>Failure of listFields() happens in the code below. My guess is because longName contains both the Group Layer and layer name, it fails to reference that CDSL layer. But if I move the a sub layer to the root level, as I did with <em>Linear Structure</em> from the same Group Layer, its longName does not have the Group Layer name and listFields() works.</p>
+<pre><code>for lyr in selected_layers:
+        arcpy.AddMessage(&quot;Name: &quot; + lyr.name)
+        arcpy.AddMessage(&quot;Long Name: &quot; + lyr.longName)
+        if lyr.isFeatureLayer:
+            arcpy.AddMessage(&quot;Running listFields&quot;)
+            fields = arcpy.ListFields(lyr)
+            arcpy.AddMessage(&quot;Fields: &quot; + &quot;, &quot;.join(f.name for f in fields[:8]))
+            with arcpy.da.SearchCursor(lyr, [&quot;OID@&quot;]) as cursor:
+                arcpy.AddMessage(&quot;First feature OID: &quot; +
+                                 str(next(iter(cursor), None)))
+</code></pre>
+<p>I do not understand yet but following Bera's advice it worked more than I thought it would. By making a layer of the original layer, this new layer is somehow referenced by the original lyr variable and listFields() works.</p>
+<pre><code>for lyr in selected_layers:
+        arcpy.AddMessage(&quot;Name: &quot; + lyr.name)
+        arcpy.AddMessage(&quot;Long Name: &quot; + lyr.longName)
+        if lyr.isFeatureLayer:
+            # Check for layer name wihtout Group Layers
+            project = arcpy.mp.ArcGISProject(&quot;CURRENT&quot;)
+            current_map = project.activeMap
+            if current_map is None:
+                return {}
+            mlayers = current_map.listLayers()
+            for i,l in enumerate(mlayers, start=1):
+                #arcpy.AddMessage(f&quot;{i}, {l}&quot;)
+                if l.longName.endswith(lyr.name):
+                    arcpy.AddMessage(&quot;FOUND: &quot; + lyr.name + &quot; in &quot; + l.longName)
+                    arcpy.management.MakeFeatureLayer(in_features=l.longName, out_layer=&quot;temp_layer&quot;)
+            
+            arcpy.AddMessage(&quot;Running listFields on &quot; + lyr.name)
+            fields = arcpy.ListFields(lyr)
+            arcpy.AddMessage(&quot;Fields: &quot; + &quot;, &quot;.join(f.name for f in fields[:8]))
+            with arcpy.da.SearchCursor(lyr, [&quot;OID@&quot;]) as cursor:
+                arcpy.AddMessage(&quot;First feature OID: &quot; +
+                                 str(next(iter(cursor), None)))
+        else:
+            arcpy.AddMessage(&quot;Raster layer selected&quot;)
+</code></pre>
+",arcpy|arcgis-pro|layers,1793940349,4,140,1
+501686,"QGIS 4.2.3 in r.stream.extract there is no longer the option of creating the stream in vector polylines, only option is the points","<p>QGIS 4.2.3 in r.stream.extract there is no longer the option of creating the stream in vector polylines, only option is the points. There used to be a list box in v.out.ogr with options auto, point, line, area.  These options are no longer showing in the r.stream.extract of QGIS 4.2.3. Where on r.stream.extract for QGIS 4.2.3 can the user select the line option for the stream vector?
+<a href=""https://i.sstatic.net/oTx4BSHA.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/oTx4BSHA.png"" alt=""enter image description here"" /></a>
+The option for selecting the type of vector output is no longer available. The default vector output is &quot;point&quot;</p>
+<p><a href=""https://i.sstatic.net/zO60PRo5.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/zO60PRo5.png"" alt=""enter image description here"" /></a></p>
+",qgis,1793912733,0,106,1
+501685,"OSRM for two far-apart cities: one merged graph + one speed file, or two instances?","<h2>Context</h2>
+<p>I'm building a Dockerized heat-aware pedestrian routing experiment for two
+far-apart cities — Berlin and Barcelona. The core idea: every ~10 min an
+updater recomputes a per-street walking speed from temperature sensors and
+feeds it to OSRM via <code>--segment-speed-file</code>, so the &quot;fastest&quot; route becomes
+the coolest one. A dropdown on a Leaflet map lets the user pick the city.</p>
+<h2>Current setup</h2>
+<p>Two OSRM instances (one per city) + two updaters + two speed files; the API
+forwards each request to the right engine based on a <code>?city=</code> param.</p>
+<h2>Proposed change</h2>
+<p>Collapse to <strong>one</strong> graph: <code>osmium merge</code> the two <code>.osm.pbf</code> extracts so the
+cities are just two disconnected components in a single graph, run one
+<code>osrm-routed</code>, and keep <strong>one</strong> combined speed file. Since
+<code>--segment-speed-file</code> rows are keyed by globally-unique OSM node ids, Berlin
+and Barcelona segments can't collide, so one CSV should &quot;just work&quot;. The
+dropdown stays (it only recenters the map); the city is implied by the clicked
+coordinates, and cross-city routes are intentionally impossible.</p>
+<h2>Questions</h2>
+<ol>
+<li>Any issues with MLD (<code>osrm-partition</code> / <code>osrm-customize</code>) on a graph with
+two disconnected components?</li>
+<li>Does <code>osrm-customize --segment-speed-file</code> behave well when one CSV covers
+both components?</li>
+<li>Reload time / memory tradeoffs vs two separate instances for a 2-city setup?</li>
+<li>Any other suggested method of implementation given as factors the speed or the simplicity of the problem?</li>
+</ol>
+<p>For a 2-city research setup, which would you choose and why — single merged
+graph + single speed file (fewer containers, half the RAM, trivial switching)
+or separate instances (fault isolation, easier to scale)?</p>
+",openstreetmap|csv|routing|open-source-routing-machine|osmium,1793902859,0,46,1
+501682,Saving geographical map as HTML with R,"<p>I have the following R code in which I simulate some random data, make a map and save it as HTML:</p>
+<pre><code>library(leaflet)
+library(htmlwidgets)
+
+set.seed(42)
+
+n &lt;- 50
+df &lt;- data.frame(
+  id       = 1:n,
+  lat      = 43.6532 + rnorm(n, mean = 0, sd = 0.05),
+  lng      = -79.3832 + rnorm(n, mean = 0, sd = 0.08),
+  value    = round(runif(n, min = 0, max = 100), 1),
+  category = sample(c(&quot;A&quot;, &quot;B&quot;, &quot;C&quot;), n, replace = TRUE)
+)
+
+pal &lt;- colorFactor(palette = c(&quot;red&quot;, &quot;blue&quot;, &quot;green&quot;), domain = df$category)
+
+icons &lt;- awesomeIcons(
+  icon        = &quot;map-marker&quot;,
+  library     = &quot;fa&quot;,
+  markerColor = c(A = &quot;red&quot;, B = &quot;blue&quot;, C = &quot;green&quot;)[df$category],
+  iconColor   = &quot;white&quot;
+)
+
+m &lt;- leaflet(df) |&gt;
+  addTiles() |&gt;
+  addAwesomeMarkers(
+    lng   = ~lng,
+    lat   = ~lat,
+    icon  = icons,
+    label = ~paste0(&quot;Point &quot;, id),
+    popup = ~paste0(
+      &quot;&lt;b&gt;Point &quot;, id, &quot;&lt;/b&gt;&lt;br&gt;&quot;,
+      &quot;Category: &quot;, category, &quot;&lt;br&gt;&quot;,
+      &quot;Value: &quot;, value
+    )
+  ) |&gt;
+  addLegend(
+    position = &quot;bottomright&quot;,
+    pal      = pal,
+    values   = ~category,
+    title    = &quot;Category&quot;
+  )
+
+m
+saveWidget(m, file = &quot;random_pins_map.html&quot;, selfcontained = TRUE)
+</code></pre>
+<p>I am able to open the map in R:</p>
+<p><a href=""https://i.sstatic.net/x6kMawiI.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/x6kMawiI.png"" alt=""enter image description here"" /></a></p>
+<p>But when I save it in HTML, it does not open:</p>
+<p><a href=""https://i.sstatic.net/0kyHL5tC.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/0kyHL5tC.png"" alt=""enter image description here"" /></a></p>
+<p>Reading about this, it seems to be an OSM policy that is now being enforced.</p>
+<p>Is there something which can be done to save interactive maps in R as html?</p>
+",r|openstreetmap|export|web-mapping|html,1793855985,4,200,1
+501681,QGIS layout export returns Could not transform bounding box for geocentric CRS EPSG:7658,"<p>I am working on a project in QGIS 3.44.2 on Windows 11. When attempting to export a print layout to either a PDF or a PNG, QGIS throws the following  error and completely freezes, requiring a force-kill:</p>
+<pre><code>Could not transform bounding box for geocentric CRS EPSG:7658
+</code></pre>
+<p>Then QGIS hangs and has to be force killed on Windows 11.</p>
+<p>A Google search for this error claims that &quot;The error &quot;Could not transform bounding box for geocentric CRS EPSG:7658&quot; happens because EPSG:7658 is a geocentric (3D Earth-centered) coordinate system (such as SIRGAS 2000 geocentric or similar regional geocentric datum), and QGIS/PROJ cannot project a 2D map layout or flat bounding box directly onto a 3D geocentric surface without a valid projected or geographic 2D transformation path.&quot;</p>
+<p>This is odd because the main map is set to Washington State Plane North FIPS 4601.  So to are the layout map and the inset map.</p>
+<p>Troubleshooting Steps Taken</p>
+<p>Grids &amp; Insets: Suspecting the error came from a map reference grid or an inset map's overview extent indicator, I deleted all grids and the inset map entirely. The error persisted.</p>
+<p>Fresh Layout: I deleted all layouts in the project and built a completely clean, minimal layout from scratch. The error still occurred.</p>
+<p>Layer Audit: I ran a PyQGIS script to inspect the CRS of every layer in the project, looking for EPSG:7658. None of the layers returned that CRS.</p>
+<pre><code>from qgis.core import QgsProject
+
+crs_list = set()
+for layer in QgsProject.instance().mapLayers().values():
+    crs = layer.crs()
+    crs_list.add((crs.authid(), crs.description()))
+
+for auth_id, desc in sorted(crs_list):
+    print(f&quot;{auth_id}: {desc}&quot;)
+</code></pre>
+<p>Here are the layer CRS results from that code:</p>
+<pre><code>NAD83 / Washington North (ftUS) + NAVD88 height
+: NAD83_Washington_North_ftUS
+EPSG:2285: NAD83 / Washington North (ftUS)
+EPSG:3690: NAD83(NSRS2007) / Washington North (ftUS)
+EPSG:3857: WGS 84 / Pseudo-Mercator
+EPSG:4269: NAD83
+EPSG:4326: WGS 84
+</code></pre>
+<p>Given that none of the loaded layers use EPSG:7658, where else could QGIS or the print layout be inheriting this geocentric CRS reference, and how can I track it down to fix the export?</p>
+<p>And to follow up, I have uninstalled QGIS and reinstalled QGIS.  I have have changed the CRS of the layer that references NAVD88 to a purely horizontal CRS.  These steps did not fix the problem.</p>
+",qgis|print-composer,1793831902,1,72,0
+501678,Layer not showing/invisible after &#39;Rasterize (vector to raster)&#39; in QGIS,"<p>My layer shows up in the Layers but is invisible/not rendered. I've checked the opacity and the CRS, and those are fine, restarted QGIS and my computer, and that didn't work. I used the Rasterize (vector to raster) tool.</p>
+",qgis|layers|rasterization,1793814276,1,64,0
+501670,How should a resumable geospatial downloader handle an ignored Range request?,"<h1>How should a resumable geospatial downloader handle an ignored Range request?</h1>
+<p>I am building a local Python utility for monitoring public geospatial datasets. It uses conditional HTTP requests and bounded periodic checks instead of repeatedly downloading complete files.</p>
+<p>When a <code>.part</code> file exists, the utility requests <code>Range: bytes=&lt;current_size&gt;-</code> and appends only on <code>206 Partial Content</code>. It also hashes both the existing partial bytes and the newly downloaded bytes before marking the transfer complete.</p>
+<p>The case I am unsure about is a server that ignores <code>Range</code> and returns <code>200 OK</code> with the entire file. My current implementation restarts from byte zero, because appending that full response to the partial file would corrupt it:</p>
+<pre class=""lang-none prettyprint-override""><code>partial file exists + 206 -&gt; append from local offset
+partial file exists + 200 -&gt; restart from byte zero
+partial file exists + 416 -&gt; inspect and restart if necessary
+</code></pre>
+<p>Is restarting from byte zero the safest general behavior when a server ignores Range? Before appending a <code>206</code> response, are there response headers or validation steps I should check to ensure that the returned chunk actually belongs at the requested offset?</p>
+<p>For OGC WFS endpoints, I plan to use bounded, filter-specific queries rather than treating the service URL as a generic downloadable file, to avoid unbounded crawling and respect provider constraints.</p>
+<p>I am looking for correctness and provider-friendly behavior, not a faster way to download data.</p>
+",python|wfs|geoprocessing|ogc|http,1793626809,1,47,0
+501667,lidR rasterize_terrain warning about points that are too far from ground points - ?meaning,"<p>For a .laz file, I ran</p>
+<pre><code>classify_ground(las, ptd())
+</code></pre>
+<p>and get no messages and apparently a clean outcome.  Specifically, there is no mention of degenerated points from either this or las_check.</p>
+<pre><code>table(las@data$Classification) 
+</code></pre>
+<p>shows ~ 9 million points in Class 2, 27 million in Class 1 and no other classes.  Then running</p>
+<pre><code>rasterize_terrain(las, res = rasterResCoarse) 
+</code></pre>
+<p>gives a warning that “Interpolation of 4 points failed because they are too far from ground points.  Nearest neighbour was used but interpolation is weak for those points.”</p>
+<p>The following appear to be the key steps to generate that message within the code for rasterize_terrain:</p>
+<pre><code>ground &lt;- las@data[Classification %in% c(use_class), .(X,Y,Z)]
+  # use_class is the default: 2 (ground) and 9 (water)
+ground &lt;- check_degenerated_points(ground, Wdegenerated)
+ground &lt;- LAS(ground, las@header, crs = st_crs(las), check = FALSE, index = las@index)
+Zg &lt;- algorithm(ground, grid)
+</code></pre>
+<p>The point count in the warning message is sum(is.na(Zg)).  This is about the limit of my diagnostic skill.  I can’t find the code for check_degenerated_points (nor do I know what Wdegenerated means, though it appears to be T/F.  There also are parts of the subsequent lines that I don't entirely follow.)</p>
+<p>My question:  How do I find out what points are triggering the warning and what is wrong with them?</p>
+<p>I figure an answer will help me know how worried should I be about the warning, especially if it arises also with some of the many other files I will process.  I wonder, for example, if the culprits may be edge points that will be resolved when I get to the stage of using a lasR pipeline on a catalog.</p>
+",r|lidar|rasterization|lidr,1793545435,1,53,0
+501666,QGIS useability question: GeoPackage Overwrite or Add New Layer,"<p>This has to be one of the more awkward interfaces in QGIS. I'm surprised it's still doing this in v4.x</p>
+<p><a href=""https://i.sstatic.net/GP6TC0CQ.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/GP6TC0CQ.png"" alt=""enter image description here"" /></a></p>
+<p>Saving a layer to an existing GeoPackage the only way to do so is to browse and select the existing GeoPackage and then carefully select &quot;Add New Layer&quot; and not &quot;Overwrite&quot;. This is potentially disastrous. A user might be confused or click wrong and overwrite the entire GeoPackage full of important data. Overwriting a GeoPackage shouldn't be so easy!</p>
+",geopackage|user-interface|interface,1793495076,1,56,0
+501657,Reuse last entered value takes precedence over duplicate feature value. Is there a work-around to change that?,"<p>I have a layer to which new point features are added: sometimes by duplicating existing points on the same layer, and sometimes by simply adding a new point (no duplication). If a point is duplicated I want Field A to copy the value of the parent feature's Field A. If a point is created without duplication I want Field A to reuse the last entered value.</p>
+<p>If I enable both settings, the 'Reuse last entered value' setting takes precedence over the 'When duplicating features: use duplicate value' setting. Is there a work-around to have the duplicated value from the parent feature take precedence over the last entered value instead?</p>
+<p><strong>Important detail:</strong> I want to use the value in Field A as a filter for a Value Relation widget for Field B (without having to first create the feature, then save it, then reopen the feature form to edit Field B), which as far as I understand limits the options using Default Value expressions, but maybe I'm missing something there?</p>
+<p><em>Bonus optional request:</em>
+If the previous feature is created using duplication, the previous feature's Field A value should ideally be counted as the last entered value.</p>
+<hr />
+<p><em><code>I'm using QGIS Desktop 3.40.7 for Windows</code></em></p>
+",qgis|default-value,1793275488,5,119,1
+501652,Does a single acquisition date of HLSS30 cover a polygon?,"<p>I want to use daily HLSS30 reflectance (<a href=""https://developers.google.com/earth-engine/datasets/catalog/NASA_HLS_HLSS30_v002"" rel=""nofollow noreferrer"">NASA/HLS/HLSS30/v002</a>) over a polygon ROI covering Luxembourg (about 2,591 km²) for a downscaling task. I need to know whether one calendar day's granules cover the full ROI, or whether I must combine granules from several days.</p>
+<p>I grouped the collection by day with <code>filterDate(day, day.advance(1, 'day'))</code>, which gives 21 dates for January 2024. Calling <code>geometry()</code> on the granules and computing <code>area()</code> returns Infinity, although the ROI area is finite. The <code>system:index</code> values look like T01FBF_20240106T214901, and I could not map these prefixes to MGRS tile codes.</p>
+<p>How can I check whether the MGRS tiles of HLSS30 acquired on one calendar day cover the ROI?</p>
+<p>Script 1: tile list and per-tile coverage (returned 32 tiles)</p>
+<pre><code>var roi = table.geometry();
+
+var hls = ee.ImageCollection('NASA/HLS/HLSS30/v002')
+  .filterBounds(roi)
+  .filterDate('2024-01-01', '2025-01-01');
+
+var tiles = ee.List(hls.aggregate_array('system:index'))
+  .map(function(id) { return ee.String(id).split('_').get(0); })
+  .distinct();
+
+var result = ee.FeatureCollection(tiles.map(function(t) {
+  var footprint = hls
+    .filter(ee.Filter.stringStartsWith('system:index', ee.String(t).cat('_')))
+    .first()
+    .geometry();
+  var frac = roi.intersection(footprint, 1).area(1).divide(roi.area(1));
+  return ee.Feature(null, {tile: t, fractionOfRoiCovered: frac});
+}));
+
+print('Tiles intersecting ROI (sorted by coverage):',
+  result.sort('fractionOfRoiCovered', false));
+</code></pre>
+<p>Script 2: single-granule footprint check (returned Infinity for the footprint area)</p>
+<pre><code>var roi = table.geometry();
+print('Table feature count:', table.size());
+print('ROI geometry type:', roi.type());
+print('ROI bounds:', roi.bounds());
+print('ROI area (km2):', roi.area(1).divide(1e6));
+
+var g = ee.ImageCollection('NASA/HLS/HLSS30/v002')
+  .filterBounds(roi)
+  .filterDate('2024-01-01', '2024-02-01')
+  .first();
+print('Granule footprint area (km2):', g.geometry().area(1).divide(1e6));
+print('Granule footprint type:', g.geometry().type());
+</code></pre>
+<p>The <a href=""https://code.earthengine.google.com/?asset=projects/ee-nikos/assets/lux_4326"" rel=""nofollow noreferrer"">ROI</a>. I am interested in 2025 full calendar year.</p>
+",google-earth-engine|google-earth-engine-javascript-api|sentinel-2,1793202307,0,47,1
+501641,Google Map Credits in ArcGIS Pro,"<p>I recently found out that you can add Google Maps to ArcGIS Pro at <a href=""https://gis.stackexchange.com/questions/476175/adding-google-earth-program-into-arcgis-pro"">Adding Google Earth program into ArcGIS Pro</a></p>
+<p>How do I ensure if I use this map that it is credited properly?</p>
+<p>There is no metadata filled in the credits section.</p>
+<p>Is it even possible to use this map as a basemap or should it only be used for reference?</p>
+",arcgis-pro|google-maps|basemap,1793025561,1,74,0
+501636,Calculating MSAVI from NASA HLSS30 with the Google Earth Engine API,"<p>I'm having issues with the MSAVI values being returned by my code below, using the Google Earth Engine API. I'm attempting to calculate MSAVI from the NASA/HLS/HLSS30/v002 dataset, the VI product of which unfortunately is not a a part of the GEE Data Catalog. I have removed the scale factor since, upon inspection of the output, it appears this value is already scaled? But there are inconsistencies…I get a really low value (~0.005) where NDVI value (from another dataset) at that same location is 0.7. I expect the values to vary but not that drastically.</p>
+<p>Anybody know where I may be going wrong, have experience using this dataset (HLSS30), or calculating MSAVI?</p>
+<pre><code>def mask_and_scale(image):
+    qa = image.select(&quot;Fmask&quot;)
+    cloud_mask = qa.bitwiseAnd(1 &lt;&lt; 1).eq(0) # Bit 1 in QA band, where cloud = 1, no cloud = 0
+    
+    raw_bands = image.select([&quot;B8A&quot;, &quot;B4&quot;]) # Select B8A (NIR) and B4 (Red)
+    non_fill = raw_bands.gte(0).And(raw_bands.lte(10000)) # Find non-fill values
+    
+    final_mask = cloud_mask.And(non_fill.reduce(ee.Reducer.allNonZero()))
+    
+    valid_bands = raw_bands #.multiply(0.0001) # Apply scale factor
+    
+    return image.addBands(valid_bands, None, True).updateMask(final_mask)
+
+def calculate_msavi2(img):
+    nir = img.select(&quot;B8A&quot;)
+    red = img.select(&quot;B4&quot;)
+    msavi2 = img.expression(
+        &quot;(2 * NIR + 1 - sqrt(pow(2 * NIR + 1, 2) - 8 * (NIR - RED))) / 2&quot;,
+        {&quot;NIR&quot;: nir, &quot;RED&quot;: red}
+    ).rename(&quot;msavi2&quot;)
+    return msavi2
+</code></pre>
+<p>Later in my code:</p>
+<pre><code>elif dat[&quot;type&quot;] == &quot;COL_16DAY_AVG&quot;:
+            start = t.advance(-8, &quot;day&quot;)
+            end = t.advance(8, &quot;day&quot;)
+
+            col = (ee.ImageCollection(dataset_id)
+                   .filterBounds(geom)
+                   .filterDate(start, end)
+                   .map(mask_and_scale)
+                   .map(calculate_msavi2))
+            
+            mean_img = ee.ImageCollection([col.select(&quot;msavi2&quot;).mean()])
+            val = sample_value(mean_img, geom, &quot;msavi2&quot;, scale, dataset_id)
+</code></pre>
+",google-earth-engine|ndvi|google-maps-api,1792791255,0,74,1
+501635,Converting a DEM from grid to TIFF changes range of elevation values,"<p>I have a large DEM in ArcGIS Pro that I need to export as a TIFF.
+The range of elevations in the original DEM is -3094.22 m to +5098.97 m.</p>
+<p>I then use export raster and set the file format as a TIFF. I use the same extent as the original raster with no cropping. The rasters have the exact same dimensions and the same coordinate system.</p>
+<p>However, the created TIFF file has the elevation range -2699.37 to +3671.16 m when using &quot;bilinear&quot; and the range of -2771.81 to +3969.98 m when using &quot;nearest neighbor&quot; (see screenshots).</p>
+<p>I think the conversion to TIFF is resampling the grid. When comparing the distribution of elevations between the original grid file and the two tifs, they are close but slightly different (see 3 histograms). Therefore, I think the conversion to tif is mostly changing the extreme elevation values... but I can't be sure.</p>
+<p>If I convert the .tif back to a grid, the initial range of elevations is displayed.</p>
+<p>Is there a way to retain the original range of elevations in the conversion to TIFF? I need the DEM as a .tif file for some code I am running.</p>
+<p><a href=""https://i.sstatic.net/Lh78nJFd.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Lh78nJFd.png"" alt=""enter image description here"" /></a></p>
+<p><a href=""https://i.sstatic.net/AJvm3mu8.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/AJvm3mu8.png"" alt=""enter image description here"" /></a></p>
+<p><a href=""https://i.sstatic.net/KnacgBVG.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/KnacgBVG.png"" alt=""enter image description here"" /></a></p>
+<p><a href=""https://i.sstatic.net/4h8u7KNL.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/4h8u7KNL.png"" alt=""enter image description here"" /></a></p>
+<p><a href=""https://i.sstatic.net/eA8RjbGv.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/eA8RjbGv.png"" alt=""enter image description here"" /></a></p>
+<p><a href=""https://i.sstatic.net/TpufuY1J.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/TpufuY1J.png"" alt=""enter image description here"" /></a></p>
+",arcgis-pro|geotiff-tiff|dem|pixel,1792762762,1,128,1
+501634,Convert Discrete Voxel Layer to same-value-merged 3D objects in ArcGIS?,"<p>Is there any way to convert a discrete Voxel layer to a series of 3D shapes (mesh, multipatch) in ArcGIS Pro?</p>
+<p>Ideally, I'd like to merge all the Voxel elements (Voxel pixels?) with the same discrete value into a single 3D object, preferably smoothed out to remove the 'jaggies' of the voxel/pixel steps.  As it is, the voxel layer is displayed like a bunch of bricks all stacked together.</p>
+<p>I'd like to do this for each discrete value in the voxel layer and then display them all as semi-transparent objects in a 3D scene.</p>
+<p>I would like a result that looks a bit like a voxel surface, except it should be a solid/enclosed object with a top and bottom surface (and sides, as required), not just a single thin threshold surface.</p>
+",arcgis-pro|3d|mesh|multipatch|voxel,1792726807,1,34,0
+501633,Layout size and PDF size don&#39;t match in QGIS,"<p>I'm using QGIS for very precise work; and need layouts to match sizes from other software.</p>
+<p>I'm using a universal size of 1200mm x 1100mm from Rhinocerous and Photoshop.</p>
+<p>For some reason, QGIS doesn't seem to produce a pdf with this exact size, even though it's set to those dimensions.</p>
+<p><a href=""https://i.sstatic.net/nSVZoXJP.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/nSVZoXJP.png"" alt=""QGIS page size"" /></a></p>
+<p>When I open that PDF in Illustrator; it has dimensions which are slightly different</p>
+<p><a href=""https://i.sstatic.net/pBEwnXdf.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/pBEwnXdf.png"" alt=""1200.15mm * 1099.961mm"" /></a></p>
+<p>I'm working in a projected CRS - EPSG7854 and for the work I'm doing, this makes an appreciable difference.</p>
+<p>Does anyone have thoughts about this?</p>
+<p>Using QGIS 4.0</p>
+",qgis|coordinate-system|print-composer|scale|size,1792714841,5,199,1
+501630,Getting before-state of attribute using PyQGIS,"<p>I have a layer in which I am performing some edits. I have a plugin that reacts on edit-events on this layer:</p>
+<pre class=""lang-py prettyprint-override""><code>myLayer.attributeValueChanged.connect(self._onAttributeValueChanged)
+
+def _onAttributeValueChanged(self, fid, idx, newVal)
+    pass
+</code></pre>
+<p>Now I want to keep track of all the changes done to this layer. So I want to get the state of the modified feature before it was updated. But there's no <code>beforeAttributedValueChanged</code>-signal or similar. I know I could query the underlying dataprovider for it's value. However that doesn't give me any values that have not yet been committed in between - in other words if I have an edit-session with many edits I cannot track these.</p>
+<p>The reason I want to do this, is that I try to implement some undo-redo-mechanics. However my layers join multiple native-layers (e.g. a single layer keeps track on 5 geopackage-layers). So undoing and redoing needs to be done on multiple layers at once. Afterall I have some notion of a session that spans all these layers. This session keeps track on all of these changes, so I need to get the state before the change appeared, in order to reroll it.</p>
+",pyqgis|qgis-plugins|layers|fields-attributes|editing,1792675020,2,154,2
+501628,Download postgis-bundle-pg18x64-setup-3.6.2-1.exe,"<p>I have donwloaded postgis-bundle-pg18x64-setup-3.6.2-1.exe from <a href=""http://download.osgeo.org/postgis/windows/pg18/"" rel=""nofollow noreferrer"">http://download.osgeo.org/postgis/windows/pg18/</a>.
+I have controlled the signature with the informations in the file postgis-bundle-pg18x64-setup-3.6.2-1.exe.md5.
+It doesn't correspond. I don't know how or to whom I should report this information... So I’m taking the liberty of posting it on this forum, hoping the right people will be informed.
+Regards.</p>
+",postgis-3.0,1792658012,-1,87,1
+501625,Increasing the size of the selected line symbol within layer in ArcGIS Pro,"<p>I'm trying to change the width size of one river (one line) which is within a layer containing many rivers so that it can stand out. How should I do it in ArcGIS Pro? I'm using Single Symbol symbology.</p>
+",arcgis-pro|select-by-attribute|arcade,1792585622,2,137,2
+501620,QgsTaskManager active vs queued vs running task,"<p>I am confused by the <a href=""https://qgis.org/pyqgis/master/core/QgsTaskManager.html"" rel=""nofollow noreferrer"">PyQGIS documentation</a>, which says that <code>QgsTaskManager.countActiveTasks()</code>:</p>
+<blockquote>
+<p>Returns the number of active (queued or running) tasks.</p>
+</blockquote>
+<p>I find this confusing because, from my point of view, a task should not be deemed active <em><strong>until</strong></em> it is running. Why is a queued task counted as active?</p>
+<p>I agree that when I add a task to the manager, the number of active tasks is incremented, because I can print debug output when I handle the manager's <code>taskAdded</code> and <code>countActiveTasksChanged</code> signals.</p>
+<pre class=""lang-py prettyprint-override""><code>MyPlugin.on_taskAdded( taskId=50 )
+MyPlugin.on_countActiveTasksChanged( 1 )
+</code></pre>
+<p>However, I also handle the manager's <code>statusChanged</code> signal, and the debug output from that demonstrates that when a task begins running, the number of active tasks is <em><strong>decremented</strong></em>.</p>
+<pre class=""lang-py prettyprint-override""><code>MyPlugin.on_statusChanged( taskId=50, status=2=Running )
+MyPlugin.on_countActiveTasksChanged( 0 )
+</code></pre>
+<p>This leaves me wondering if I can rely on <code>countActiveTasks()</code> and the <code>countActiveTasksChanged</code> signal to really tell me how many tasks are running.</p>
+<p>As an aside, how does the manager enqueue the tasks, and how does it decide when an enqueued task should begin running?</p>
+<p>My motivation for asking is that I want to limit how many tasks run at any one time.  Currently, I am doing that by having my own manager that wraps the <code>QgsTaskManager</code>.  My manager has its own queue of what I think of as &quot;pending&quot; tasks, and I pop a task from my pending queue and provide it to <code>QgsManager.addTask()</code> when the number of active tasks drops below the threshold I desire.</p>
+",pyqgis|qgis-plugins|tasks|taskmanager,1792534716,2,109,1
+501619,QGIS: Raster to Vector conversion crashing my computer,"<p>I am trying to convert a 7,000,000 kb raster file into a vector file within QGIS. To do this, I planned to use &quot;Raster pixels to polygons&quot; within the processing toolbar. It gets to about 10% complete and then my computer crashes. Does anyone have advice on what sort of device can handle this amount of conversion or other ways to convert this size of file?</p>
+",qgis|vectorization,1792509639,0,117,2
+501617,"How to get the biggest POLYGON out of each MULTIPOLYGON, with OGR/GDAL?","<p>How to get the biggest POLYGON out of each MULTIPOLYGON, with OGR/GDAL?</p>
+<p>I just want the mainland, not the islands, in my file containing
+MULTIPOLYGONS, one for each country.</p>
+<p>Yes, there are <em>tons</em> of answers out there, but <em>none</em> using  OGR/GDAL.</p>
+",gdal|polygon|ogr2ogr|extract|multi-polygon,1792506276,0,89,2
+501616,GEE - Inspector and rendered classification disagree at max zoom — OBIA pipeline,"<p>I’m running an OBIA classification pipeline in GEE using SNIC segmentation and Random Forest. The problem:</p>
+<p>At maximum zoom level, the rendered classification map in GEE shows different results than the Inspector tool reports for the same pixel locations. When I export the classification as GeoTIFF for QGIS, the exported image matches the wrong rendered map, not the Inspector values.</p>
+<p>What I’ve tried:</p>
+<ul>
+<li>reproject({crs: 'EPSG:32734', scale: 0.5}) on features before classification</li>
+<li>reproject() on the classification output</li>
+<li>Adding projection: 'EPSG:32734' to sampleRegions — this fixed training sample extraction but not the rendering</li>
+</ul>
+<p>How do I make the rendered/exported classification match what the Inspector reads? Is this a known issue with reduceConnectedComponents?</p>
+<pre><code>// ── LOAD ASSETS ──
+var ms = ee.Image('projects/masters-thesis-496612/assets/26JUL13084732-M3DS-050587773010_01_P001');
+var pan = ee.Image('projects/masters-thesis-496612/assets/26JUL13084732-P3DS-050587773010_01_P001');
+var aoi = ee.FeatureCollection('projects/masters-thesis-496612/assets/AOI');
+var aa_possible_terms = ee.FeatureCollection('projects/masters-thesis-496612/assets/aa_possible_terms');
+var training_possible_terms = ee.FeatureCollection('projects/masters-thesis-496612/assets/training_possible_terms');
+
+// ── PANSHARPENING ──
+var ms_resampled = ms.resample('bilinear').reproject({crs: pan.projection()});
+var ms_mean = ms_resampled.reduce(ee.Reducer.mean());
+var ratio = pan.divide(ms_mean);
+var pansharpened = ms_resampled.multiply(ratio);
+pansharpened = pansharpened.rename(['b1','b2','b3','b4','b5','b6','b7','b8']);
+
+// ── TRAINING POINTS ──
+var nonMoundsLabelled = ee.FeatureCollection(non_mounds.geometries().map(function(geom) {
+  return ee.Feature(ee.Geometry(geom), {'class_id': 0});
+}));
+var allTraining = training_possible_terms.merge(nonMoundsLabelled);
+
+// ── SEGMENTATION ──
+var snic = ee.Algorithms.Image.Segmentation.SNIC({
+  image: pansharpened, size: 30, compactness: 0.1, connectivity: 8, neighborhoodSize: 2
+});
+var clusters = snic.select('clusters');
+var edges = clusters.subtract(clusters.focal_min(1)).abs().gt(0);
+
+// ── FEATURE EXTRACTION ──
+var meanBands = pansharpened.addBands(clusters).reduceConnectedComponents({
+  reducer: ee.Reducer.mean(), labelBand: 'clusters'
+});
+var brightness = pansharpened.reduce(ee.Reducer.mean()).rename('brightness');
+var bsi = pansharpened.expression(
+  '((b6 + b5) - (b8 + b2)) / ((b6 + b5) + (b8 + b2))',
+  {b2: pansharpened.select('b2'), b5: pansharpened.select('b5'),
+   b6: pansharpened.select('b6'), b8: pansharpened.select('b8')}
+).rename('BSI');
+var indices = brightness.addBands(bsi).addBands(clusters).reduceConnectedComponents({
+  reducer: ee.Reducer.mean(), labelBand: 'clusters'
+});
+var features = meanBands.addBands(indices);
+
+// ── CLASSIFICATION ──
+var trainingSamples = features.sampleRegions({
+  collection: allTraining, properties: ['class_id'], scale: 0.5, projection: 'EPSG:32734'
+});
+var rf = ee.Classifier.smileRandomForest(100).train({
+  features: trainingSamples, classProperty: 'class_id', inputProperties: features.bandNames()
+});
+var svm = ee.Classifier.libsvm().train({
+  features: trainingSamples, classProperty: 'class_id', inputProperties: features.bandNames()
+});
+var rfClassification = features.classify(rf);
+var svmClassification = features.classify(svm);
+
+// ── VISUALIZE ──
+Map.setOptions('HYBRID');
+Map.centerObject(aoi, 15);
+Map.addLayer(pansharpened, {min: 0, max: 2000, bands: ['b5', 'b3', 'b2']}, 'Pansharpened');
+Map.addLayer(edges.updateMask(edges), {palette: ['ff0000']}, 'Segments');
+Map.addLayer(rfClassification.eq(1).selfMask(), {palette: ['ff0000']}, 'RF Mounds');
+Map.addLayer(svmClassification.eq(1).selfMask(), {palette: ['0000ff']}, 'SVM Mounds');
+Map.addLayer(training_possible_terms, {color: 'cyan'}, 'termitaries training');
+
+print('Training points:');
+print(allTraining.size());
+print('RF trained!');
+print('SVM trained!');
+
+// ── LOAD ASSETS ──
+var aoi = ee.FeatureCollection(
+  'projects/masters-thesis-496612/assets/AOI'
+);
+
+var aa_possible_terms = ee.FeatureCollection(
+  'projects/masters-thesis-496612/assets/aa_possible_terms'
+);
+
+// ── VISUALIZE ──
+Map.setOptions('HYBRID');
+
+// AOI
+Map.addLayer(
+  aoi,
+  {color: 'yellow'},
+  'AOI'
+);
+
+// Possible terms
+Map.addLayer(
+  aa_possible_terms,
+  {color: 'red'},
+  'aa_possible_terms'
+);
+
+//export
+var non_mounds_fc = ee.FeatureCollection(non_mounds.coordinates().map(function(coord) {
+  return ee.Feature(ee.Geometry.Point(coord), {class_id: 0});
+}));
+
+Export.table.toDrive({
+  collection: non_mounds_fc,
+  description: 'non_mounds_round1',
+  folder: 'termite_thesis',
+  fileFormat: 'SHP'
+});
+
+Export.image.toDrive({
+  image: rfClassification,
+  description: 'rf_classification_round1_small',
+  folder: 'termite_thesis',
+  scale: 0.5,
+  crs: 'EPSG:32734',
+  region: training_area,
+  maxPixels: 1e13
+});
+
+Export.image.toDrive({
+  image: svmClassification,
+  description: 'svm_classification_round1_small',
+  folder: 'termite_thesis',
+  scale: 0.5,
+  crs: 'EPSG:32734',
+  region: training_area,
+  maxPixels: 1e13
+});
+</code></pre>
+",google-earth-engine|classification,1792499626,0,39,0
+501583,Orfeo fails to map paths in QGIS 3.44.2,"<p>I am trying to add Orfeo as a provider in the QGIS Processing Toolbox.</p>
+<p>I downloaded Orfeo for Windows from the <a href=""https://www.orfeo-toolbox.org/download/"" rel=""nofollow noreferrer"">official download site</a>.  and followed the <a href=""https://www.orfeo-toolbox.org/CookBook/QGISInterface.html"" rel=""nofollow noreferrer"">installation instructions here</a>.
+I placed the OTB folder in this location.  &quot;C:\gTemp\OTB-9.1.1-Win64&quot;</p>
+<p>I can register the paths to the directory and applications folder in the QGIS processing options.</p>
+<p><a href=""https://i.sstatic.net/xVRoe9Yi.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/xVRoe9Yi.png"" alt=""enter image description here"" /></a></p>
+<p>After clicking the OK button I get the following error:
+An error has occurred while executing Python code:</p>
+<pre><code>TypeError: expected str, bytes or os.PathLike object, not NoneType 
+Traceback (most recent call last):
+  File &quot;C:\PROGRA~1/QGIS34~1.2/apps/qgis/./python/plugins\processing\gui\ConfigDialog.py&quot;, line 77, in apply
+    self.config_widget.accept()
+  File &quot;C:\PROGRA~1/QGIS34~1.2/apps/qgis/./python/plugins\processing\gui\ConfigDialog.py&quot;, line 325, in accept
+    setting.setValue(str(self.items[setting].text()))
+  File &quot;C:\PROGRA~1/QGIS34~1.2/apps/qgis/./python/plugins\processing\core\ProcessingConfig.py&quot;, line 453, in setValue
+    self.validator(value)
+  File &quot;C:\Users/geraldg/AppData/Roaming/QGIS/QGIS3\profiles\default/python/plugins\orfeoToolbox_provider\OtbAlgorithmProvider.py&quot;, line 165, in validateAppFolders
+    descr_folder = self.descrFolder(folder)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users/geraldg/AppData/Roaming/QGIS/QGIS3\profiles\default/python/plugins\orfeoToolbox_provider\OtbAlgorithmProvider.py&quot;, line 207, in descrFolder
+    if os.path.exists(os.path.join(d, 'description')):
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;&quot;, line 109, in join
+TypeError: expected str, bytes or os.PathLike object, not NoneType
+
+
+Python version: 3.12.11 (main, Jun 17 2025, 13:41:12) [MSC v.1943 64 bit (AMD64)] 
+QGIS version: 3.44.2-Solothurn Solothurn, f30453dede3 
+
+Python Path:
+C:/PROGRA~1/QGIS34~1.2/apps/qgis/./python
+C:/Users/geraldg/AppData/Roaming/QGIS/QGIS3\profiles\default/python
+C:/Users/geraldg/AppData/Roaming/QGIS/QGIS3\profiles\default/python/plugins
+C:/PROGRA~1/QGIS34~1.2/apps/qgis/./python/plugins
+C:\PROGRA~1\QGIS34~1.2\apps\grass\grass84\etc\python
+C:\Users\geraldg\Documents
+C:\Program Files\QGIS 3.44.2\bin\python312.zip
+C:\PROGRA~1\QGIS34~1.2\apps\Python312\DLLs
+C:\PROGRA~1\QGIS34~1.2\apps\Python312\Lib
+C:\Program Files\QGIS 3.44.2\bin
+C:\PROGRA~1\QGIS34~1.2\apps\Python312
+C:\PROGRA~1\QGIS34~1.2\apps\Python312\Lib\site-packages
+C:\PROGRA~1\QGIS34~1.2\apps\Python312\Lib\site-packages\win32
+C:\PROGRA~1\QGIS34~1.2\apps\Python312\Lib\site-packages\win32\lib
+C:\PROGRA~1\QGIS34~1.2\apps\Python312\Lib\site-packages\Pythonwin
+C:/Users/geraldg/AppData/Roaming/QGIS/QGIS3\profiles\default/python
+//libc.lummi-nsn.net/libcdfs/GISPublic/GerryG/GreenCrabs/EelgrassGIS
+</code></pre>
+<p>I have tried changing the name of the OTB file to just OTB to see if the dashes and periods interfered but this had no affect on the error message.</p>
+<p>Here are the contents of the OTB-9.1.1-Win64 directory.
+<a href=""https://i.sstatic.net/gYxNnoWI.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/gYxNnoWI.png"" alt=""enter image description here"" /></a></p>
+<p>How do I get the Orfeo tools as a provider in QGIS?</p>
+",qgis-3|orfeo-toolbox,1791915914,1,62,0
+501582,Multi map views is not properly saved in QGIS,"<p>I have a QGIS project with 9 map view perfectly arranged for my project. When I close QGIS and reopen the same project I lose the map view settings (they are rearranged in position and size). How can I avoid this?</p>
+",qgis|view,1791908022,1,57,0
+501574,Filtering GetCapabilities request using keyword,"<p>I am already using a filter on a workspace in GeoServer (2.28.5) and I would like to filter a GetCap request using a keyword. I thought adding a keyword in the request would work like this:</p>
+<p>http://localhost:8080/geoserver/namespace/ows?acceptversions=2.0.0&amp;request=GetCapabilities&amp;KEYWORD=keyword</p>
+<p>and it is not working.</p>
+<p>I get all the layers in the specific workspace I request. Is there a way to only get the layers in which the keyword is saved in?</p>
+<hr />
+<p>Let's imagine that we have more than a 500 layers in a workspace, some of them are related to a specific area or project. Is there a way build a request to only get those layers within the workspace?</p>
+<hr />
+<p>I do not believe anything, I am asking for help.
+The GeoServer documentation about keywords (<a href=""https://docs.geoserver.org/latest/en/user/configuration/service-metadata/?h=keyword"" rel=""nofollow noreferrer"">https://docs.geoserver.org/latest/en/user/configuration/service-metadata/?h=keyword</a>) led me to think it could be possible:</p>
+<blockquote>
+<p>Keywords : List of terms that are associated with the service to aid
+in cataloging and searching.</p>
+</blockquote>
+<p>I am looking for a way to filter layers in a workspace and build a request in a GIS software (like QGIS). Am I the first one ever to look for such an option?</p>
+",geoserver|filter|getcapabilities,1791884354,1,110,1
+501570,Issue with alignment of legend labels in QGIS Print layout,"<p>I've created a few layers, customised the symbology, and (in the case of the &quot;buried power cables&quot; layer, I've added an SVG file onto the end using a marker line).</p>
+<p>However, as you can see, the label for &quot;Power poles&quot; is indented slightly to the right.</p>
+<p>I've asked several different AI LLMs and none of them suggested anything useful, so here I am asking humans instead.</p>
+<p>Things the LLMs have suggested:</p>
+<ol>
+<li><p>A space at the start of the name for the &quot;Power poles&quot; layer. Nope.</p>
+</li>
+<li><p>An offset applied in the layer symbology. Nope.</p>
+</li>
+<li><p>Layer hierarchy. Nope. All relevant layers are on the same top
+level.</p>
+</li>
+<li><p>Maybe it's because it's a point layer? No, I created a new point
+layer, &quot;t&quot; (for &quot;test&quot;), created a bunch of points, and that &quot;t&quot;
+label displays correctly-aligned in the legend (see the third
+screenshot).</p>
+</li>
+<li><p>Perhaps the size of the symbols isn't quite right. I set the symbol
+width/height to a variety of values, some square, some different
+aspect ratios, some very large (e.g. 20px) just in case there was
+something weird going on with that triangle symbol... no luck.</p>
+</li>
+</ol>
+<p>Interestingly, the layers panel shows a different layer (&quot;Buried power cables&quot;) being offset to the left of the rest of the list (see third screenshot) by a one-letter space. However, the corresponding label in the legend is aligned correctly.</p>
+<p>Any suggestions please on how to fix this?</p>
+<p><a href=""https://i.sstatic.net/itRtWUj8.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/itRtWUj8.png"" alt=""First screenshot"" /></a></p>
+<p><a href=""https://i.sstatic.net/F1LSCBVo.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/F1LSCBVo.png"" alt=""Map legend"" /></a></p>
+<p><a href=""https://i.sstatic.net/LhTwfk7d.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/LhTwfk7d.png"" alt=""Third screenshot (as per number 4)"" /></a></p>
+",qgis|labeling|print-composer|legend|mapping,1791860918,1,121,1
+501569,Extracting data (or even converting) from WMS to shapefile in QGIS,"<p>I've this WMS (<a href=""https://webgis.arpa.piemonte.it/ags/services/topografia_dati_di_base/Edifici_3D_2017/MapServer/WMSServer"" rel=""nofollow noreferrer"">https://webgis.arpa.piemonte.it/ags/services/topografia_dati_di_base/Edifici_3D_2017/MapServer/WMSServer</a>) with the height of building. Since it show the height if I click with the info option</p>
+<p><a href=""https://i.sstatic.net/V0bfjXFt.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/V0bfjXFt.png"" alt=""the height is highlined"" /></a></p>
+<p>is it possible to get the data in an attribute, or even some shapefile? There's non WFS unfortunately</p>
+",qgis|wms|data|extract|getfeatureinfo,1791844262,3,109,0
+501567,Creating this dark green (&quot;V&quot;) line symbology in QGIS,"<p>The attached shows a common style for plans I receive from clients. I want to recreate that style in QGIS, and have the style carry through to the legend in a print layout.</p>
+<p>Specifically, I mean the dark green line with the V (where the line breaks either side of the letter); I do not mean e.g. D (where the letter is offset from the gap, presumably an error).</p>
+<p>I've spent most of the day trying to get this to work, going back-and-forth with ChatGPT and Google's AI thingy. They keep sending me around in circles; I get close, then some small detail isn't right, rinse, repeat.</p>
+<p>I can't use labels because they aren't shown on the map legend.</p>
+<p>How can I actually do this?</p>
+<p>It is important to note that I need the solution to be able to handle varying intervals for the letter as I often need to export maps as image files at different scales. Sometimes I might want a letter every few metres; sometimes the label needs to be at ten-metre intervals. Everything I have tried has resulted in letters being upside-down.</p>
+<p><a href=""https://i.sstatic.net/Jp5ysUW2.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Jp5ysUW2.png"" alt=""enter image description here"" /></a></p>
+",qgis|symbology,1791793796,3,409,2
+501561,Creating four types legends in QGIS,"<p>saw a map with this kind of legend, is it possible to do a thing like that in QGis, how?</p>
+<p><a href=""https://i.sstatic.net/pBJdVVDf.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/pBJdVVDf.png"" alt=""legend for reference"" /></a></p>
+",qgis|legend|classification,1791527316,0,45,0
+501557,Converting multiple GeoTIFF to MBTiles or PMTiles,"<p>I'm new to geospatial data and not familiar with GDAL tools. I'm trying to transform almost 90GB of data divided in 1000 GeoTIFF files. The intention is to be able to serve the images on a web map with GeoShape information on top of the images, and for this as I understand it needs to be a PMTiles unique file in order to serve it correctly on a web map.</p>
+<p>I have created a VRT with gdalbuildvrt and then make use of gdal_translate to create the mbtiles file with the next command:</p>
+<pre><code>gdal_translate -of MBTILES -co TILE_FORMAT=WEBP -co QUALITY=80 mosaico_satelite.vrt mosaico_satelite.mbtiles
+</code></pre>
+<p>The problem is that it takes almost 140 hours. Is this the only option to create the MBTiles file? Is there an option to create the PMTiles file directly?</p>
+",gdal|geotiff-tiff|gdal-translate|mbtiles|pmtiles,1791445846,2,127,0
+501554,Grib flow mesh is stretched larger than the input DEM in QGIS,"<p>I'm using QGIS 3.44.15 to create a hydrologic flow directions mesh from a projected (EPSG:2927) DEM, using the instructions from <a href=""https://www.youtube.com/watch?v=ttLxQBe0HIo"" rel=""nofollow noreferrer"">https://www.youtube.com/watch?v=ttLxQBe0HIo</a></p>
+<p>There are two steps to the process:</p>
+<ol>
+<li>Apply the <strong>Fill sinks (Wang &amp; Liu)</strong> tool to the source DEM</li>
+<li>Apply the Crayfish  &gt; Conversions &gt; <strong>SAGA Flow to GRIB</strong> tool to the output from step 1.</li>
+</ol>
+<p>Both tools run to completion without throwing an error.  However, the grib mesh output is stretched to the north and east by 3.23 times the original DEM's dimension as shown here:</p>
+<p><a href=""https://i.sstatic.net/wilVhWkY.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/wilVhWkY.png"" alt=""enter image description here"" /></a></p>
+<p>When I look at the grib output mesh's layer properties, I notice that it's CRS is unnamed:</p>
+<p><a href=""https://i.sstatic.net/HlXG16nO.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/HlXG16nO.png"" alt=""enter image description here"" /></a></p>
+<p>I've tried overriding the grib's CRS to the project CRS as well as 4326, but the result sends it to somewhere else on planet earth:</p>
+<p><a href=""https://i.sstatic.net/LhVV2LFd.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/LhVV2LFd.png"" alt=""enter image description here"" /></a></p>
+<p>I've experimented with other DEMs at different locations, and the result is always a 3.23x stretch.</p>
+<p>So.... What is going on and how to I &quot;shrink&quot; this grib flow mesh to it's correct size?</p>
+",qgis|dem|hydrology|grib|flow-direction,1791405660,3,133,1
+501553,Making symbol based on attribute condition in QGIS,"<p>Using QGIS, I have a cloud of points representing fires. They have an attribute <code>&quot;year&quot;</code> associated.</p>
+<p>I would like to change the color of the layer's symbol depending on the year. Is there a simple way to have it done? Or should I slice my layer in different year-defined layers?</p>
+",qgis|symbology|fields-attributes,1791399602,1,161,1
+501549,Are positional arguments considered operands in gdal CLI modernization?,"<p>The gdal syntax page seems to divide arguments into named arguments and positional arguments (which can also be named). If GDAL CLI commands inherit from Unix command line interface, then would positional arguments be considered operands (input.tif and output.tif below)? Or in the case of being specified as named arguments, then be considered options (followed by option-arguments)?</p>
+<p>This is a follow-up question from <a href=""https://gis.stackexchange.com/questions/501521/with-gdal-cli-commands-is-everything-that-is-not-a-command-name-considered-an-a"">With gdal CLI commands is everything that is not a command name, considered an argument?</a> and my (attempted) interpretation of <a href=""https://unix.stackexchange.com/questions/364383/confusion-about-changing-meaning-of-arguments-and-options-is-there-an-official"">https://unix.stackexchange.com/questions/364383/confusion-about-changing-meaning-of-arguments-and-options-is-there-an-official</a> using the following command as an example:</p>
+<pre><code>gdal raster convert --creation-option COMPRESS=LZW --creation-option TILED=YES --overwrite input.tif output.tif
+</code></pre>
+<ul>
+<li><p>command: A token that specifies an action or a group of related actions.
+(3 total here) gdal, raster, convert (with gdal as utility/root command, raster as first level command/subcommand, and convert as subcommand)</p>
+</li>
+<li><p>argument: Any single string passed after the command.
+(7 total here) --creation-option, COMPRESS=LZW , --creation-option, TILED=YES, --overwrite, input.tif, output.tif</p>
+</li>
+</ul>
+<p>Arguments can be bucketed into options, option-arguments, operands.</p>
+<ul>
+<li><p>option: Optional argument to a command that is generally used to specify changes in the utility’s default behavior. Starts with one or two dashes. Some options take an option-argument, and others are Boolean and do not. Sometimes referred to as flag or switch (but usually reserved specifically for Boolean options).
+(3 total here) --creation-option, --creation-option , --overwrite</p>
+</li>
+<li><p>option-argument: An argument for an option (follows certain options). In some cases, an option-argument is included within the same argument-string as the option. In most cases it is the next argument. For repeatable options (option-arguments of list types), values can be packed (--co KEY1=VALUE1,KEY2=VALUE2) or as in this example, passed one by one (--co KEY1=VALUE1 --co KEY2=VALUE2).
+(2 total here) COMPRESS=LZW, TILED=YES</p>
+</li>
+<li><p>operand: An argument to a command that is generally used as an object supplying information to a utility necessary to complete its processing. Operands generally follow the last options and option-arguments. Commonly referred to as non-option argument or argument. Referred to as positional argument in gdal?
+(2 total here) input.tif, output.tif</p>
+</li>
+</ul>
+",gdal|command-line,1791331235,0,89,1
+501544,Joining point attributes to line in QGIS,"<p><a href=""https://i.sstatic.net/OTPmoM18.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/OTPmoM18.png"" alt=""print screen showing points along line"" /></a></p>
+<p>I have two GeoPackage files; One line layer drawn in QGIS and one point layer with attributes from field work surveying along this line. See attached print screen.</p>
+<p>I want to add the attributes from the point layer to segments of the line layer in between two points. The point layer consists of 300 points.</p>
+<p>Any ideas of a workflow to achieve this?</p>
+",qgis|point|line|spatial-join,1791268551,2,203,1
+501541,Aligning Raster Datasets in ArcGIS Pro,"<p>I have been having a problem aligning raster layers and am trying to see if anyone can help.</p>
+<p>I am using ArcGIS Pro 3.6.0. Right now, I am trying to perfectly align multiple raster layers to export as ASCII files for use in MaxEnt to develop species distribution models. When I go to run it in MaxEnt after seemingly aligning the rasters, it tells me the geographic dimensions are different. Does anyone have any ideas?</p>
+<p>I most recently tried:</p>
+<ol>
+<li>Resampling a raster with a larger resolution to one with a smaller resolution using the Resample tool, making the cell sizes the same.</li>
+<li>Convert both to polygons using the Raster to Polygon tool.</li>
+<li>Clip the originally larger one to the smaller one using Pairwise Clip.</li>
+<li>Converting the newly clipped polygon back into a raster using Polygon to Raster.</li>
+<li>Then exporting as a .ASC file using Raster to ASCII.</li>
+</ol>
+",arcgis-pro|alignment|esri-ascii-raster|maxent,1791224197,2,108,1
+501540,Converting large GeoJSON file to shapefile while preserving UTF-8 attribute encoding with ogr2ogr,"<p>I have a large GeoJSON file (~3 GB) of building footprints whose attribute names and values contain non-Latin characters (Cyrillic). I converted it to an ESRI shapefile with:</p>
+<pre><code>ogr2ogr -f &quot;ESRI Shapefile&quot; buildings.shp buildings.geojson -lco ENCODING=UTF-8
+</code></pre>
+<p>The geometries look correct and QGIS displays the attributes fine, but the values appear garbled (mojibake) when I open the DBF in some other desktop tools. I also tried <code>-lco ENCODING=Windows-1251</code>, which fixed the display in those tools but then QGIS showed the wrong characters.</p>
+<p>What is the correct way to preserve UTF-8 attribute encoding through an <code>ogr2ogr</code> GeoJSON-to-shapefile conversion so that both QGIS and other tools read the attributes correctly? Is there a reliable layer creation option or workflow for this, or is this a known limitation of the DBF format?</p>
+",shapefile|geojson|convert|ogr2ogr|encoding,1791221206,2,118,1
+501534,How to safely remove stored PostgreSQL credentials from a QGIS project file and force user login on open?,"<p>I have developed a QGIS project connected to a remote PostgreSQL database. The project relies on multiple custom forms built on top of ~100 database tables.</p>
+<p>I want to share this project file (.qgz) with other users while retaining the exact layer structure and form configurations, but without embedding my personal DB credentials. Every user should be prompted to enter their own PostgreSQL username and password when opening the project.</p>
+<p>Currently, I'm stuck:</p>
+<p>Simply clearing the username/password in the Data Source Manager connection properties doesn't seem to clear them from layer URIs inside the project. The project still opens automatically with my DB privileges.</p>
+<p>Manually editing the unzipped .qgs XML file to delete all user= and password= string entries causes QGIS to freeze for ~15 minutes while attempting to open and re-establish connections to all 100 tables.</p>
+<p>What is the best practice/standard workflow to configure PostgreSQL layer connections in QGIS so that:</p>
+<ul>
+<li>No hardcoded credentials remain in the project file,</li>
+<li>QGIS prompts the user for DB credentials upon opening the project without long timeout freezes.</li>
+</ul>
+<p>Should I be using QGIS Authentication Configurations (Auth Profiles / authcfg), environment variables, or a specific connection flag?</p>
+",qgis|postgresql|authentication|connection,1791188877,1,153,1
+501526,ArcPy CalculateField fails for AGOL hosted feature layer&#39;s date field,"<p>The last line of my script tool, <code>arcpy.management.CalculateField()</code>, fails when running in ArcGIS Pro on a layer that was added to the map from an ArcGIS hosted feature layer.</p>
+<p>Note that the previous line, also <code>arcpy.management.CalculateField()</code> on the same layer, works just fine.</p>
+<p>The main differences are that (1) the line which fails uses SQL and the line that succeeds uses PYTHON3 and (2) the line which fails is for a DATE field and the line that succeeds is for an integer field.</p>
+<p>However, I've tried replacing the line which fails with a PYTHON3 version and it fails too (with <code>datetime.datetime.now()</code> for the expression and <code>import datetime</code> for the block).</p>
+<p>There is no error message, it just replaces all the values with NULLs.  Ie, if there were legitimate dates in those fields before running the tool, they are wiped and replaced with NULLs after running the tool.</p>
+<p>I don't really know what else to try here, apart from replacing the line with an <code>UpdateCursor()</code> routine.  Any ideas why this is failing?</p>
+<pre><code>arcpy.management.CalculateField(tmp_ca_layer, &quot;ca_rating&quot;, &quot;rating_from_score_stats(!defect_score_max!, !defect_score_mean!)&quot;, &quot;PYTHON3&quot;, code_block=block)
+arcpy.management.CalculateField(tmp_ca_layer, &quot;ca_date&quot;, &quot;CURRENT_DATE()&quot;, &quot;SQL&quot;)
+</code></pre>
+",arcpy|arcgis-pro|field-calculator|python-parser|datetime,1791169366,0,121,1
+501524,Converting OSMAnd address to QGIS,"<p>I added an online map to my copy of OSMAnd, using the following address:
+<a href=""https://data.geopf.fr/wmts?layer=GEOGRAPHICALGRIDSYSTEMS.COASTALMAPS&amp;style=normal&amp;tilematrixset=PM&amp;Service=WMTS&amp;Request=GetTile&amp;Version=1.0.0&amp;FORMAT=image/png&amp;TileMatrix=%7B0%7D&amp;TileCol=%7B1%7D&amp;TileRow=%7B2%7D"" rel=""nofollow noreferrer"">https://data.geopf.fr/wmts?layer=GEOGRAPHICALGRIDSYSTEMS.COASTALMAPS&amp;style=normal&amp;tilematrixset=PM&amp;Service=WMTS&amp;Request=GetTile&amp;Version=1.0.0&amp;FORMAT=image/png&amp;TileMatrix={0}&amp;TileCol={1}&amp;TileRow={2}</a></p>
+<p>This works well (it corresponds to nautical charts of the French coast); the map appears in my map sources, and I can use it as a basemap.</p>
+<p>As far as I understand, this points to a WMTS server.</p>
+<p>QGIS can, of course, use WMTS.</p>
+<p>However, I cannot configure my QGIS connections to reach this layer. The obvious things (such as pointing to <a href=""https://data.geopf.fr/wmts?GetCapacities"" rel=""nofollow noreferrer"">https://data.geopf.fr/wmts?GetCapacities</a>) do not seem to work.</p>
+<p>What would be the correct QGIS settings?</p>
+",qgis|wmts|osmand,1791056660,1,126,1
+501521,"With gdal CLI commands is everything that is not a command name, considered an argument?","<p>I am going through the gdal <a href=""https://gdal.org/en/stable/programs/gdal_syntax.html"" rel=""nofollow noreferrer"">Syntax</a> documentation and am trying to break down the components of a command sent to the CLI. I understand that there is the gdal program name, commonly followed by a top-level command, then often followed by a subcommand.</p>
+<p>Synopsis for each command name (such as for <a href=""https://gdal.org/en/stable/programs/gdal_raster_hillshade.html"" rel=""nofollow noreferrer"">hillshade</a>) break the rest of command syntax into positional arguments, common options, options, and advanced options, etc.</p>
+<p>The Syntax documentation page mentions arguments (referenced with either long or short names), some of which are flags if they can be called without a value. But there is no mention of options.</p>
+<p>So is it safe to say then that everything other than the command names are arguments? In other words, that options are types of arguments that are optional?</p>
+",gdal|command-line,1790984343,2,115,1
+501519,Aggegate binary compliance raster to neighbourhood polygon census tract to calculate total compliant population,"<p>I have a question regarding the aggregation of a binary raster to a dataset with neighbourhood census tract polygons to research how much of the population in neighbourhoods complies with the 3-30-300 rule which means a person has to ive in a neighbourhood with 3 visible trees, 30% tree canopy cover / water surface, live 300 metres from a high quality green space.</p>
+<p>For each part of the rule I will create a 10 x 10 raster with binary scores 0 being non-compliant and 1 being compliant. Then I want to calculate the amount of people that live within those 10 x 10 cells and sum them up for the neighbourhood polygons. What is the best way to accomplish this?</p>
+<p>I was thinking either aggregating the mean of the binary raster tothe neighbourhood polygons directly using zonal statistics, this will however result in less accurate estimations of how many people really live in accordance with the rule and then would do (total population of neighbourhood * mean compliance)</p>
+<p>Or I could aggregate the binary raster to a 100 x 100 census tract raster database and then summing all the 100 x 100 cells up within the neighbourhood polygon.</p>
+<p>Is there any other way I could calculate how many people within the neighbourhood polygon comply with the rules?</p>
+<p>Keep in mind that the R script runs for 43 cities in the Netherlands, so it would be nice to keep a fast computation time.</p>
+",r|research,1790934008,0,53,0
+501514,Information about other layers are shown (WMS) in QGIS,"<p>Whenever I add a WMS-layer in QGIS (which is made by GeoServer), I see info about other layers.</p>
+<p>This doesn't happen to WFS layers that are generated by GeoServer. Why does this happen and how can I prevent that info about the other WMS layers are shown?</p>
+<p><a href=""https://i.sstatic.net/Z4FnyzOm.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/Z4FnyzOm.png"" alt=""enter image description here"" /></a></p>
+",qgis|geoserver|wfs,1790766819,0,115,1
+501511,Getting MapTiler quantized mesh working with CesiumJS,"<p>We're trying to move away from Cesium Ion, and our proposed solution for terrain is to use MapTiler's terrain mesh (specifically <code>terrain-quantized-mesh-v2</code>) with CesiumJS.</p>
+<p>The problem, as far as we can tell, is that MapTiler's terrain mesh is measured in EGM96 elevation, however CesiumJS seems to assume that the terrain mesh is measured in WGS84 ellipsoid height.</p>
+<p>MapTiler's <a href=""https://docs.maptiler.com/cesium/"" rel=""nofollow noreferrer"">sample code</a> on how to do this is incorrect, in the sense that the displayed terrain mesh doesn't match reality, sometimes by up to 60m. A search reveals that <a href=""https://community.cesium.com/t/maptiler-terrain-is-x-dozens-of-meters-below-my-model/37282"" rel=""nofollow noreferrer"">we're not the first to have noticed this</a>.</p>
+<p>There are a few not-easy ways to solve the problem, but has anyone worked out an easy way?</p>
+<p>Oh, the <code>sampleTerrain</code> and <code>sampleTerrainMostDetailed</code> operations also don't work, but one problem at a time.</p>
+<p><strong>EDIT</strong></p>
+<p>This is a fully worked example, tested in Cesium Sandcastle.</p>
+<pre><code>import * as Cesium from &quot;cesium&quot;;
+
+const cesiumTerrain = await Cesium.createWorldTerrainAsync();
+const mapTilerTerrain = new Cesium.Terrain(Cesium.CesiumTerrainProvider.fromUrl(
+  &quot;https://api.maptiler.com/tiles/terrain-quantized-mesh-v2/?key=API_KEY,
+));
+
+const viewer = new Cesium.Viewer(&quot;cesiumContainer&quot;, {
+  mapTilerTerrain
+ });
+
+const carto = Cesium.Cartographic.fromDegrees(146.69798455815177, -19.353133454061098, 0);
+const cartesian = Cesium.Cartographic.toCartesian(carto, Cesium.Ellipsoid.default);
+viewer.camera.flyToBoundingSphere(new Cesium.BoundingSphere(cartesian, 200));
+
+const points = viewer.scene.primitives.add(new Cesium.PointPrimitiveCollection());
+
+try {
+    const cesiumPos = await Cesium.sampleTerrainMostDetailed(cesiumTerrain, [Cesium.Cartographic.clone(carto)]);
+    points.add({
+      position : Cesium.Cartographic.toCartesian(cesiumPos[0], Cesium.Ellipsoid.default),
+      color : Cesium.Color.YELLOW
+    });
+    console.log(&quot;Cesium position&quot;, cesiumPos);
+    const mapTilerPos = await Cesium.sampleTerrainMostDetailed(mapTilerTerrain, [Cesium.Cartographic.clone(carto)]);
+    points.add({
+      position : Cesium.Cartographic.toCartesian(mapTilerPos[0], Cesium.Ellipsoid.default),
+      color : Cesium.Color.CYAN
+    });
+    console.log(&quot;Map Tiler position&quot;, mapTilerPos);
+} catch (error) {
+  console.log(error);
+}
+</code></pre>
+",elevation|cesium|maptiler,1790754216,0,145,2
+501510,Making two dimensional WKT with 2 decimal places in QGIS Field Calculator,"<p>I'm working with QGIS and need to create a WKT-file, without heights and just 2 decimal places.</p>
+<p>I can export the complete file and deselect the heights.
+I can use the field calculator to create a wkt with 2 decimal places:</p>
+<pre><code>geom_to_wkt($geometry, 2)
+</code></pre>
+<p>I can't find a solution for both.</p>
+",qgis|field-calculator|geometry|well-known-text|z-value,1790748658,3,281,3
+501508,Problem with adding ArcGIS vector tile layer to QGIS,"<p>I've created vector tile layer in ArcGIS Online by using Vector Tile Style Editor. It is based on the OSM map so it covers whole world. Now I want to use it as a basemap in QGIS.</p>
+<p>Vector tile layer link is: <a href=""https://basemaps.arcgis.com/arcgis/rest/services/OpenStreetMap_v2/VectorTileServer"" rel=""nofollow noreferrer"">https://basemaps.arcgis.com/arcgis/rest/services/OpenStreetMap_v2/VectorTileServer</a></p>
+<p>I'm using QGIS 3.40.9</p>
+<p>To add this basemap I followed steps on this site: <a href=""https://guides.geospatial.bas.ac.uk/using-mapping-data-services/bas-mapping-services/loading-esri-vector-tile-layers-to-qgis"" rel=""nofollow noreferrer"">https://guides.geospatial.bas.ac.uk/using-mapping-data-services/bas-mapping-services/loading-esri-vector-tile-layers-to-qgis</a></p>
+<p>After adding the basemap, QGIS shows warnings visible below. Basemap is &quot;working&quot; but it shows only standard OSM, not the edited one by me. Is the problem with the format of basemap i've created in arcgis online or am I adding it incorrectly in QGIS ?</p>
+<p>Basemap is working perfectly fine in arcgis pro</p>
+<p><a href=""https://i.sstatic.net/i4nMp6j8.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/i4nMp6j8.png"" alt=""Warnings after adding basemap"" /></a></p>
+",qgis|arcgis-online|basemap,1790746650,0,82,0
+501507,Copying points to second layer based on spreadsheet list of events at those points in QGIS,"<p>I have a vector layer containing point features. I also have a spreadsheet containing a list of dates on which events happened at these locations. Some locations are listed multiple times in the spreadsheet, because events happened at those locations on multiple dates.</p>
+<p>For every event, I would like to copy that event's point feature to a second vector layer, and assign the date of that event to a date attribute. This means that some features may be copied multiple times to the new layer, although they will each have a different value for the date attribute. How can I accomplish this in QGIS?</p>
+<p>The original vector layer includes an attribute that is a unique ID for each point location. The event spreadsheet refers to locations using these unique ID's.</p>
+<p>The resulting vector layer might have an attribute table that looks something like this...</p>
+<pre><code>Date, Point_ID
+date1, 1
+date2, 2
+date3, 1
+date4, 1
+date5, 3
+</code></pre>
+<p>The goal is to be able to animate a time series illustrating thousands of events.</p>
+",qgis|point|attribute-joins|animation|spreadsheet,1790731879,3,114,1
+501506,Incorrectly rendered tiles in QGIS 4.2.2,"<p>Im am using the Generate XYZ tiles feature in QGIS to generate tiles from my project. I have a rather heavy hillshade layer which is slightly transparent with Blending mode Multiply. It seems that in many cases this layer is rendered incorrectly in the tiles. What could be causing this?</p>
+<p><img src=""https://eggald.in/island/qgistiles.png"" alt=""Tiles"" /></p>
+",qgis|xyz-tiles|blending-mode,1790694759,3,48,0
+501504,Hatched fills do not line up,"<p>I'm using ArcGIS Pro 3.6. I have 3 hatched fills with <strong>5p width</strong> at <strong>15p separation</strong> and <strong>offset at 2.5, 7.5 and 12.5</strong>, so when all three are visible they should produce a &quot;solid fill&quot; effect. I plan to use this with feature masking. Yet, the hatched fills do not match, seams are clearly visible (both white and overlaps). How to make them perfectly match like a solid fill?</p>
+<p><a href=""https://i.sstatic.net/lGLqkPQ9.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/lGLqkPQ9.png"" alt=""enter image description here"" /></a></p>
+",arcgis-desktop|arcgis-pro,1790680777,0,82,0
+501500,Slope derived from filled DEM coming out somewhat nonsensical,"<p>I'm teaching myself QGIS as I go along and re-doing some of my old college assignments to try and learn how to translate the skillset from Arc to Q.</p>
+<p>In this particular task, I'm trying to calculate the slope of the Arkansas River basin through Colorado and Kansas and running into a weird problem where the slope is way too high (as anyone who's been to the eastern Colorado-western Kansas part of the world will attest).</p>
+<p>I'm using the 30 m NASA DEM downloaded from OpenTopography and the native QGIS &quot;fill sinks&quot; function in QGIS 4.2.2. Am I checking a setting incorrectly or something?</p>
+<p>First pic is the slope output, second is the slope averaged along lines of latitude (a meridional mean, for those with geoscience backgrounds).</p>
+<p><a href=""https://i.sstatic.net/oveJbnA4.jpg"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/oveJbnA4.jpg"" alt=""Slope output"" /></a></p>
+<p><a href=""https://i.sstatic.net/0c60uzCY.png"" rel=""nofollow noreferrer""><img src=""https://i.sstatic.net/0c60uzCY.png"" alt=""Longitudinal mean profile"" /></a></p>
+",qgis|dem|slope,1790646038,4,256,1
+501495,Missing ‘Synchronize with map canvas’ tick box in QGIS layout item properties,"<p>I need to force the mapping (location, zoom level) that is shown in a QGIS layout map item to always display the live and current state of the base map in the project’s map canvas.</p>
+<p>So if, in the main QGIS project window canvas, I pan/zoom elsewhere then that new location and zoom level is reflected in the map item in the layout.</p>
+<p>I see from an AI Google search that the solution is to check the ‘Synchronize with map canvas’ tick box in the item properties of the map item in Layouts. However I do not have that option (see image).</p>
+<p>I‘ve looked elsewhere in QGIS, but cannot see it. I’m using version 3.44.11. Is the function somewhere else? Perhaps it has a different name, or there’s a different way of doing it.</p>
+",qgis|layouts,1790591656,2,122,1
+501494,Simplifying Roads in QGIS,"<p>I am making a small-scale map using OSM road data and am running into a problem. I am &quot;labelling&quot; each road with a marker line at interval. However, QGIS seems to add a separate label to every section of every road e.g. roundabouts and when the road is divided. I know I can buffer the road so it looks like a single line representing the road, but I would also like a single label for each discrete road or at least every 100km or so.</p>
+<p>There are only about 100 discrete objects in the attribute table as I have already dissolved the roads by their unique name. I am not sure how to combine them further.</p>
+<p>Each road ends up labelled hundreds of times in total.</p>
+<p>Edit 1: I did not create a separate point layer, it's just the polylines with Marker Line symbology. I attach the link to label settings. Apologies for imprecise wording re: &quot;section&quot; - what I meant is that although each polyline only shows as one feature in the attribute table, it visually seems like every stretch of road between crossroads/roundabouts is labelled separately leading to duplicates. I attached some examples, hopefully they clear up what I encountered (in the screenshot the road 156 is only one feature but is labelled dozens of times for example): imgur.com/a/3pptpDf</p>
+<p>Edit 2: To add to this, long uninterrupted stretches of road seem to obey the Marker Line interval. My original question was is there some way of approximating a complex road (multiple lanes, roundabouts etc) as a single line which could then be labelled? As I understand it if I created a buffer around the line all the lines would coalesce and each separate road could not be labelled as a separate entity.</p>
+<p>Edit 3: Actually there is no section for &quot;placement,&quot; in the properties which, after some experimenting seems like it applies only to &quot;Labels&quot;. Instead, to obtain a &quot;shield with text&quot; effect I made the polyline which is the OSM road network for the region into a marker line with a Font Marker and an Image Marker underneath.</p>
+<p>Immediate final Eeit: I would like to say that investigating why I couldn't find the &quot;Placement&quot; tab made me realise I can actually recreate the shield effect using labels using their &quot;Background&quot; option rather than having to use the &quot;Control Feature Symbology&quot; tab to add a Marker line, which I was under the impression was the only way to achieve this effect.
+This way I can turn on a setting called &quot;Avoid duplicate labels&quot; which actually removes my problem entirely. I tried it and it worked exactly like I envisioned it.</p>
+",qgis|simplify,1790590240,0,104,0
