@@ -17,7 +17,7 @@ Each API page contains up to 100 questions. Therefore, 100 pages requests up to 
 - respects API backoff instructions and retries temporary request failures;
 - stops early if the API reports that no more pages are available.
 
-The resulting dataset is a recent-question sample, not a random sample of all GIS Stack Exchange history. We must note this recency bias in the analysis and use a time-based train/test split when evaluating future-question prediction.
+The resulting dataset is a recent-question sample, not a random sample of all GIS Stack Exchange history. There is therefore a recency bias in the analysis and modelling should use a time-based train/test split when evaluating future-question prediction.
 
 ## Collect using GitHub Actions
 
